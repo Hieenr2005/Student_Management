@@ -306,6 +306,14 @@
     <None Include="progress\P3\B.md" />
     <None Include="progress\P3\C.md" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="docs\04-api\A.md" />
+    <None Include="docs\04-api\B.md" />
+    <None Include="docs\04-api\C.md" />
+    <None Include="progress\P4\A.md" />
+    <None Include="progress\P4\B.md" />
+    <None Include="progress\P4\C.md" />
+  </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
