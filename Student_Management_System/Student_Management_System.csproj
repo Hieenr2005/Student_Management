@@ -282,6 +282,14 @@
     <None Include="progress\P1\B.md" />
     <None Include="progress\P1\C.md" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="docs\02-ui-spec\A.md" />
+    <None Include="docs\02-ui-spec\B.md" />
+    <None Include="docs\02-ui-spec\C.md" />
+    <None Include="progress\P2\A.md" />
+    <None Include="progress\P2\B.md" />
+    <None Include="progress\P2\C.md" />
+  </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
