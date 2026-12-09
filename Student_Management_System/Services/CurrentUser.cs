@@ -3,18 +3,14 @@ using System.Web;
 
 namespace Student_Management_System.Services
 {
-    // StudentId của sinh viên đang đăng nhập, luôn đọc từ claim.
+    // StudentId của sinh viên đang đăng nhập, luôn đọc từ claim (không lấy từ form hay query string).
+    // Chỉ gọi trong action có [Authorize(Roles = "SinhVien")], nơi claim này luôn có.
     public static class CurrentUser
     {
         public static int StudentId()
         {
-            var identity = HttpContext.Current.User.Identity as ClaimsIdentity;
-            var claim = identity == null ? null : identity.FindFirst("StudentId");
-            if (claim == null)
-            {
-                return 2210001; // TODO-P6: bỏ giá trị mặc định khi đã có đăng nhập
-            }
-            return int.Parse(claim.Value);
+            var identity = (ClaimsIdentity)HttpContext.Current.User.Identity;
+            return int.Parse(identity.FindFirst("StudentId").Value);
         }
     }
 }

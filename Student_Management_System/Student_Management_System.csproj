@@ -243,7 +243,6 @@
     <Compile Include="Controllers\DangKyController.cs" />
     <Compile Include="Controllers\HoSoController.cs" />
     <Compile Include="Data\AppDbContext.cs" />
-    <Compile Include="Mock\MockData.cs" />
     <Compile Include="Models\DangKyHocPhan.cs" />
     <Compile Include="Models\GiangVien.cs" />
     <Compile Include="Models\LopHocPhan.cs" />
@@ -321,6 +320,11 @@
     <None Include="progress\P5\A.md" />
     <None Include="progress\P5\B.md" />
     <None Include="progress\P5\C.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="progress\P6\A.md" />
+    <None Include="progress\P6\B.md" />
+    <None Include="progress\P6\C.md" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
