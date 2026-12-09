@@ -201,7 +201,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="docs\" />
     <Folder Include="ViewModels\" />
     <Folder Include="Views\Account\" />
     <Folder Include="Views\AdminSinhVien\" />
@@ -274,6 +273,14 @@
     <None Include="progress\P0\B.md" />
     <None Include="progress\P0\C.md" />
     <None Include="progress\STATUS.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="docs\01-workflows\A.md" />
+    <None Include="docs\01-workflows\B.md" />
+    <None Include="docs\01-workflows\C.md" />
+    <None Include="progress\P1\A.md" />
+    <None Include="progress\P1\B.md" />
+    <None Include="progress\P1\C.md" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
