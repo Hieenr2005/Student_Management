@@ -314,6 +314,14 @@
     <None Include="progress\P4\B.md" />
     <None Include="progress\P4\C.md" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Startup.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="progress\P5\A.md" />
+    <None Include="progress\P5\B.md" />
+    <None Include="progress\P5\C.md" />
+  </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>

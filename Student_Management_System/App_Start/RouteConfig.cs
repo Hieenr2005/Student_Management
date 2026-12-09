@@ -16,7 +16,14 @@ namespace Student_Management_System
             routes.MapRoute(
                 name: "Default",
                 url: "{controller}/{action}/{id}",
-                defaults: new { controller = "Account", action = "Login", id = UrlParameter.Optional }
+                defaults: new { action = "Index", id = UrlParameter.Optional }
+            );
+
+            // Trang gốc "/" mở trang Đăng nhập.
+            routes.MapRoute(
+                name: "Root",
+                url: "",
+                defaults: new { controller = "Account", action = "Login" }
             );
         }
     }
