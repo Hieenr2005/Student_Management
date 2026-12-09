@@ -195,6 +195,12 @@
     <Folder Include="Mock\" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="AGENTS.md" />
+    <None Include="CLAUDE.md" />
+    <None Include="CONTRIBUTE.md" />
+    <None Include="Plan.md" />
+  </ItemGroup>
+  <ItemGroup>
     <Content Include="Content\bootstrap.rtl.min.css.map" />
     <Content Include="Content\bootstrap.rtl.css.map" />
     <Content Include="Content\bootstrap.min.css.map" />
