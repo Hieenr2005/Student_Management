@@ -201,13 +201,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="ViewModels\" />
-    <Folder Include="Views\Account\" />
-    <Folder Include="Views\AdminSinhVien\" />
-    <Folder Include="Views\AdminLopHocPhan\" />
-    <Folder Include="Views\HoSo\" />
-    <Folder Include="Views\DangKy\" />
-    <Folder Include="Views\AdminLopSinhVien\" />
   </ItemGroup>
   <ItemGroup>
     <None Include="AGENTS.md" />
@@ -289,6 +282,29 @@
     <None Include="progress\P2\A.md" />
     <None Include="progress\P2\B.md" />
     <None Include="progress\P2\C.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ViewModels\HoSoViewModel.cs" />
+    <Compile Include="ViewModels\LoginViewModel.cs" />
+    <Compile Include="ViewModels\LopHocPhanViewModels.cs" />
+    <Compile Include="ViewModels\LopSinhVienViewModel.cs" />
+    <Compile Include="ViewModels\SinhVienViewModels.cs" />
+    <Content Include="Views\Account\Login.cshtml" />
+    <Content Include="Views\AdminLopHocPhan\Index.cshtml" />
+    <Content Include="Views\AdminLopSinhVien\Index.cshtml" />
+    <Content Include="Views\AdminSinhVien\Create.cshtml" />
+    <Content Include="Views\AdminSinhVien\Edit.cshtml" />
+    <Content Include="Views\AdminSinhVien\Index.cshtml" />
+    <Content Include="Views\AdminSinhVien\_SinhVienFields.cshtml" />
+    <Content Include="Views\DangKy\DaDangKy.cshtml" />
+    <Content Include="Views\DangKy\Index.cshtml" />
+    <Content Include="Views\HoSo\Edit.cshtml" />
+    <Content Include="Views\HoSo\Index.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="progress\P3\A.md" />
+    <None Include="progress\P3\B.md" />
+    <None Include="progress\P3\C.md" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

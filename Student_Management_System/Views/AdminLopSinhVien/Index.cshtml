@@ -1,0 +1,47 @@
+@model Student_Management_System.ViewModels.LopSinhVienViewModel
+@{
+    ViewBag.Title = "Sinh viên của lớp";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2>Sinh viên lớp @Model.ClassId – @Model.TenMon</h2>
+<p>
+    Giảng viên: <strong>@(Model.TenGV ?? "Chưa phân công")</strong> ·
+    Sĩ số: <strong>@Model.SoDaDangKy/@Model.SiSoToiDa</strong>
+</p>
+
+@if (Model.SinhViens.Count == 0)
+{
+    <div class="alert alert-info">Lớp chưa có sinh viên đăng ký.</div>
+}
+else
+{
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>STT</th>
+                <th>Mã SV</th>
+                <th>Họ tên</th>
+                <th>Khoa</th>
+                <th>Email</th>
+                <th>Ngày đăng ký</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (var i = 0; i < Model.SinhViens.Count; i++)
+            {
+                var sv = Model.SinhViens[i];
+                <tr>
+                    <td>@(i + 1)</td>
+                    <td>@sv.StudentId</td>
+                    <td>@sv.TenSV</td>
+                    <td>@sv.Khoa</td>
+                    <td>@sv.Email</td>
+                    <td>@(sv.NgayDangKy.HasValue ? sv.NgayDangKy.Value.ToString("dd/MM/yyyy HH:mm") : "")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@Html.ActionLink("Quay lại danh sách lớp", "Index", "AdminLopHocPhan", null, new { @class = "btn btn-secondary" })

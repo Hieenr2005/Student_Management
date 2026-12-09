@@ -1,0 +1,18 @@
+@model Student_Management_System.ViewModels.HoSoViewModel
+@{
+    ViewBag.Title = "Hồ sơ";
+    Layout = "~/Views/Shared/_LayoutSinhVien.cshtml";
+}
+
+<h2>Hồ sơ sinh viên</h2>
+
+<table class="table table-bordered w-auto">
+    <tr><th>@Html.DisplayNameFor(m => m.StudentId)</th><td>@Model.StudentId</td></tr>
+    <tr><th>@Html.DisplayNameFor(m => m.TenSV)</th><td>@Model.TenSV</td></tr>
+    <tr><th>@Html.DisplayNameFor(m => m.Khoa)</th><td>@(Model.Khoa ?? "—")</td></tr>
+    <tr><th>@Html.DisplayNameFor(m => m.Gender)</th><td>@(Model.Gender ?? "—")</td></tr>
+    <tr><th>@Html.DisplayNameFor(m => m.SoDT)</th><td>@(Model.SoDT ?? "—")</td></tr>
+    <tr><th>@Html.DisplayNameFor(m => m.Email)</th><td>@(Model.Email ?? "—")</td></tr>
+</table>
+
+@Html.ActionLink("Sửa", "Edit", null, new { @class = "btn btn-primary" })
