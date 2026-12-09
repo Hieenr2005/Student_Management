@@ -1,14 +1,18 @@
 using System.Web.Mvc;
-using Student_Management_System.Mock;
+using Student_Management_System.Models;
+using Student_Management_System.Services;
 using Student_Management_System.ViewModels;
 
 namespace Student_Management_System.Controllers
 {
+    [Authorize(Roles = TaiKhoan.RoleAdmin)]
     public class AdminSinhVienController : Controller
     {
+        private readonly SinhVienService _service = new SinhVienService();
+
         public ActionResult Index(string keyword)
         {
-            return View(MockData.TimSinhVien(keyword)); // TODO-BACKEND
+            return View(_service.Search(keyword));
         }
 
         public ActionResult Create()
@@ -24,14 +28,20 @@ namespace Student_Management_System.Controllers
                 return View(model);
             }
 
-            // TODO-BACKEND: tạo SinhVien và TaiKhoan trong một transaction
-            TempData["Success"] = string.Format("Đã thêm sinh viên {0} – {1}.", model.StudentId, model.TenSV);
+            var result = _service.Create(model);
+            if (!result.Success)
+            {
+                ModelState.AddModelError("", result.Message);
+                return View(model);
+            }
+
+            TempData["Success"] = result.Message;
             return RedirectToAction("Index");
         }
 
         public ActionResult Edit(int id)
         {
-            var model = MockData.SinhVienForm(id); // TODO-BACKEND
+            var model = _service.GetForm(id);
             if (model == null)
             {
                 TempData["Error"] = "Không tìm thấy sinh viên.";
@@ -49,16 +59,16 @@ namespace Student_Management_System.Controllers
                 return View(model);
             }
 
-            // TODO-BACKEND: cập nhật sinh viên
-            TempData["Success"] = string.Format("Đã cập nhật sinh viên {0}.", id);
+            var result = _service.Update(id, model);
+            TempData[result.Success ? "Success" : "Error"] = result.Message;
             return RedirectToAction("Index");
         }
 
         [HttpPost, ValidateAntiForgeryToken]
         public ActionResult Delete(int id)
         {
-            // TODO-BACKEND: xóa sinh viên
-            TempData["Success"] = string.Format("Đã xóa sinh viên {0}.", id);
+            var result = _service.Delete(id);
+            TempData[result.Success ? "Success" : "Error"] = result.Message;
             return RedirectToAction("Index");
         }
     }
