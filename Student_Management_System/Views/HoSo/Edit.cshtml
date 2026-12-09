@@ -1,0 +1,47 @@
+﻿@model Student_Management_System.ViewModels.HoSoViewModel
+@{
+    ViewBag.Title = "Sửa hồ sơ";
+    Layout = "~/Views/Shared/_LayoutSinhVien.cshtml";
+}
+
+<h2>Sửa hồ sơ</h2>
+
+@using (Html.BeginForm("Edit", "HoSo", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    <div class="mb-3">
+        @Html.LabelFor(m => m.StudentId, new { @class = "form-label" })
+        <input class="form-control" value="@Model.StudentId" readonly />
+    </div>
+    <div class="mb-3">
+        @Html.LabelFor(m => m.TenSV, new { @class = "form-label" })
+        <input class="form-control" value="@Model.TenSV" readonly />
+    </div>
+    <div class="mb-3">
+        @Html.LabelFor(m => m.Khoa, new { @class = "form-label" })
+        <input class="form-control" value="@Model.Khoa" readonly />
+    </div>
+    <div class="mb-3">
+        @Html.LabelFor(m => m.Gender, new { @class = "form-label" })
+        <input class="form-control" value="@Model.Gender" readonly />
+    </div>
+    <div class="mb-3">
+        @Html.LabelFor(m => m.SoDT, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.SoDT, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.SoDT, "", new { @class = "text-danger" })
+    </div>
+    <div class="mb-3">
+        @Html.LabelFor(m => m.Email, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email" })
+        @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+    </div>
+
+    <button type="submit" class="btn btn-primary">Lưu</button>
+    @Html.ActionLink("Hủy", "Index", null, new { @class = "btn btn-secondary" })
+}
+
+@section scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

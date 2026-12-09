@@ -1,0 +1,14 @@
+.body-content {
+    padding-top: 20px;
+    padding-bottom: 40px;
+}
+
+.login-box {
+    max-width: 400px;
+    margin: 60px auto;
+}
+
+.table td,
+.table th {
+    vertical-align: middle;
+}

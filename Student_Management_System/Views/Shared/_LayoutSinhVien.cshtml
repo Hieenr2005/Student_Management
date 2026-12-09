@@ -1,0 +1,17 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section menu {
+    <ul class="navbar-nav">
+        <li class="nav-item">@Html.ActionLink("Lớp đang mở", "Index", "DangKy", null, new { @class = "nav-link" })</li>
+        <li class="nav-item">@Html.ActionLink("Lớp đã đăng ký", "DaDangKy", "DangKy", null, new { @class = "nav-link" })</li>
+        <li class="nav-item">@Html.ActionLink("Hồ sơ", "Index", "HoSo", null, new { @class = "nav-link" })</li>
+    </ul>
+}
+
+@RenderBody()
+
+@section scripts {
+    @RenderSection("scripts", required: false)
+}
