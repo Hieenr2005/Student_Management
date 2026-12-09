@@ -1,33 +1,37 @@
 using System.Web.Mvc;
-using Student_Management_System.Mock;
+using Student_Management_System.Models;
+using Student_Management_System.Services;
 
 namespace Student_Management_System.Controllers
 {
+    [Authorize(Roles = TaiKhoan.RoleSinhVien)]
     public class DangKyController : Controller
     {
+        private readonly DangKyService _service = new DangKyService();
+
         public ActionResult Index()
         {
-            return View(MockData.Lops()); // TODO-BACKEND
+            return View(_service.GetLopDangMo(CurrentUser.StudentId()));
         }
 
         [HttpPost, ValidateAntiForgeryToken]
         public ActionResult Register(int classId)
         {
-            // TODO-BACKEND: kiểm tra sĩ số và đăng ký trong transaction Serializable
-            TempData["Success"] = string.Format("Đăng ký lớp {0} thành công.", classId);
+            var result = _service.Register(CurrentUser.StudentId(), classId);
+            TempData[result.Success ? "Success" : "Error"] = result.Message;
             return RedirectToAction("Index");
         }
 
         public ActionResult DaDangKy()
         {
-            return View(MockData.LopDaDangKy()); // TODO-BACKEND
+            return View(_service.GetLopDaDangKy(CurrentUser.StudentId()));
         }
 
         [HttpPost, ValidateAntiForgeryToken]
         public ActionResult Cancel(int classId)
         {
-            // TODO-BACKEND: hủy đăng ký
-            TempData["Success"] = string.Format("Đã hủy đăng ký lớp {0}.", classId);
+            var result = _service.Cancel(CurrentUser.StudentId(), classId);
+            TempData[result.Success ? "Success" : "Error"] = result.Message;
             return RedirectToAction("DaDangKy");
         }
     }
