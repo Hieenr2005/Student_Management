@@ -1,13 +1,9 @@
-﻿<!DOCTYPE html>
-<html>
-<head>
-    <meta name="viewport" content="width=device-width" />
-    <title>Error</title>
-</head>
-<body>
-    <hgroup>
-        <h1>Error.</h1>
-        <h2>An error occurred while processing your request.</h2>
-    </hgroup>
-</body>
-</html>
+﻿@{
+    ViewBag.Title = "Lỗi";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="alert alert-danger mt-3">
+    <h2 class="h4">Đã xảy ra lỗi</h2>
+    <p class="mb-0">Hệ thống không xử lý được yêu cầu của bạn. Vui lòng thử lại sau.</p>
+</div>
