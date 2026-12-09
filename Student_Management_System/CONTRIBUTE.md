@@ -26,12 +26,12 @@ nuget restore Student_Management_System.sln
 msbuild Student_Management_System.sln /p:Configuration=Debug /v:minimal
 ```
 
-Đổi file trong `Database/` thì chạy lại từ CSDL trống:
+Đổi file trong `Database/` thì chạy lại từ CSDL trống. Server mặc định là `.\SQL2022` (khớp chuỗi kết nối `AppDbContext` trong `Web.config`); máy khác dùng server khác thì thay `-S`. Tham số `-f 65001` bắt buộc để đọc đúng tiếng Việt trong script:
 
 ```bat
-sqlcmd -S "(localdb)\MSSQLLocalDB" -Q "DROP DATABASE IF EXISTS QuanLySinhVien; CREATE DATABASE QuanLySinhVien"
-sqlcmd -S "(localdb)\MSSQLLocalDB" -d QuanLySinhVien -i Student_Management_System\Database\01_schema.sql
-sqlcmd -S "(localdb)\MSSQLLocalDB" -d QuanLySinhVien -i Student_Management_System\Database\02_seed.sql
+sqlcmd -S ".\SQL2022" -E -C -Q "DROP DATABASE IF EXISTS QuanLySinhVien; CREATE DATABASE QuanLySinhVien"
+sqlcmd -S ".\SQL2022" -E -C -f 65001 -d QuanLySinhVien -i Student_Management_System\Database\01_schema.sql
+sqlcmd -S ".\SQL2022" -E -C -f 65001 -d QuanLySinhVien -i Student_Management_System\Database\02_seed.sql
 ```
 
 - Build không lỗi và không có warning mới.
