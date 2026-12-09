@@ -1,0 +1,31 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+*.pdb
+
+# NuGet (khôi phục bằng nuget restore)
+packages/
+*.nupkg
+
+# Publish
+*.pubxml.user
+[Pp]ublish/
+
+# Test
+[Tt]est[Rr]esult*/
+
+# LocalDB / SQL Server
+*.mdf
+*.ldf
+
+# Log
+*.log
