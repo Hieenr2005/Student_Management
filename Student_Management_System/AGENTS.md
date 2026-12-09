@@ -93,10 +93,9 @@ Mọi thư viện khác phải hỏi người dùng trước.
     │   ├── DangKyService.cs
     │   ├── ServiceResult.cs
     │   └── CurrentUser.cs
-    ├── Mock/
-    │   └── MockData.cs               (xóa ở P6)
     ├── Views/
     │   ├── Shared/
+    │   │   ├── Error.cshtml
     │   │   ├── _Layout.cshtml
     │   │   ├── _LayoutAdmin.cshtml
     │   │   ├── _LayoutSinhVien.cshtml
@@ -111,9 +110,9 @@ Mọi thư viện khác phải hỏi người dùng trước.
         └── Site.css
 ```
 
-Namespace theo thư mục: `Student_Management_System.Models`, `Student_Management_System.ViewModels`, `Student_Management_System.Services`, `Student_Management_System.Data`, `Student_Management_System.Mock`, `Student_Management_System.Controllers`.
+Namespace theo thư mục: `Student_Management_System.Models`, `Student_Management_System.ViewModels`, `Student_Management_System.Services`, `Student_Management_System.Data`, `Student_Management_System.Controllers`.
 
-Các file mẫu của template (`HomeController`, `Views/Home/*`) chỉ được sửa hoặc xóa khi người dùng đồng ý.
+Thư mục `Mock/` chỉ tồn tại trong P3–P5 và đã xóa ở P6. File `.cshtml` lưu UTF-8 có BOM, nếu không ASP.NET đọc sai tiếng Việt.
 
 ## Cơ sở dữ liệu
 

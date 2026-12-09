@@ -18,4 +18,4 @@ Trạng thái: Done
 - Không.
 
 ## Còn dở / lỗi đã biết
-- `HomeController` và `Views/Home/*` của template vẫn còn (truy cập được qua `/Home`), chờ người dùng đồng ý xóa.
+- Không. (Người dùng đã đồng ý: xóa `HomeController`, `Views/Home/*`, `App_Data/` của template; Việt hóa `Views/Shared/Error.cshtml`.)
