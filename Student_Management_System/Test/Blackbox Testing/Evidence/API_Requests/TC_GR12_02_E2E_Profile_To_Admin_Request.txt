@@ -1,0 +1,105 @@
+# Test Case: TC_GR12_02
+# Thời điểm: 2026-12-12 02:37:47
+# Gửi qua Burp Proxy 127.0.0.1:8080 tới http://localhost:39357
+# Cookie, anti-forgery token và mật khẩu thật đã che bằng [REDACTED].
+
+
+==================== Bước 1 (sv2210010) ====================
+GET /Account/Login HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (sv2210010)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+
+
+
+==================== Bước 2 (sv2210010) ====================
+POST /Account/Login HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (sv2210010)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+Cookie: __RequestVerificationToken=[REDACTED]
+Content-Length: 168
+Content-Type: application/x-www-form-urlencoded
+
+__RequestVerificationToken=[REDACTED]&Username=2210010&Password=[REDACTED]
+
+# Body đã giải mã URL để dễ đọc:
+# __RequestVerificationToken=[REDACTED]&Username=2210010&Password=[REDACTED]
+
+==================== Bước 3 (sv2210010) ====================
+GET /HoSo/Edit HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (sv2210010)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+Cookie: __RequestVerificationToken=[REDACTED]; QLSV.Auth=[REDACTED]
+
+
+
+==================== Bước 4 (sv2210010) ====================
+POST /HoSo/Edit HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (sv2210010)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+Cookie: __RequestVerificationToken=[REDACTED]; QLSV.Auth=[REDACTED]
+Content-Length: 221
+Content-Type: application/x-www-form-urlencoded
+
+__RequestVerificationToken=[REDACTED]&SoDT=0977000111&Email=lan.e2e%40test.local
+
+# Body đã giải mã URL để dễ đọc:
+# __RequestVerificationToken=[REDACTED]&SoDT=0977000111&Email=lan.e2e@test.local
+
+==================== Bước 5 (sv2210010) ====================
+GET /HoSo HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (sv2210010)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+Cookie: __RequestVerificationToken=[REDACTED]; QLSV.Auth=[REDACTED]; ASP.NET_SessionId=[REDACTED]
+
+
+
+==================== Bước 6 (admin) ====================
+GET /Account/Login HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (admin)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+
+
+
+==================== Bước 7 (admin) ====================
+POST /Account/Login HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (admin)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+Cookie: __RequestVerificationToken=[REDACTED]
+Content-Length: 168
+Content-Type: application/x-www-form-urlencoded
+
+__RequestVerificationToken=[REDACTED]&Username=admin&Password=[REDACTED]
+
+# Body đã giải mã URL để dễ đọc:
+# __RequestVerificationToken=[REDACTED]&Username=admin&Password=[REDACTED]
+
+==================== Bước 8 (admin) ====================
+GET /AdminSinhVien?keyword=2210010 HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (admin)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+Cookie: __RequestVerificationToken=[REDACTED]; QLSV.Auth=[REDACTED]
+

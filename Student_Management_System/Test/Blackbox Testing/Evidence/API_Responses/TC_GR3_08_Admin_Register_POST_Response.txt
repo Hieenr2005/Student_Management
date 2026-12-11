@@ -1,0 +1,531 @@
+# Test Case: TC_GR3_08
+# Thời điểm: 2026-12-12 02:18:48
+# Gửi qua Burp Proxy 127.0.0.1:8080 tới http://localhost:39357
+# Cookie, anti-forgery token và mật khẩu thật đã che bằng [REDACTED].
+
+
+==================== Bước 1 (admin) ====================
+HTTP/1.1 200 OK
+Cache-Control: private
+Content-Type: text/html; charset=utf-8
+Vary: Accept-Encoding
+Server: Microsoft-IIS/10.0
+X-AspNetMvc-Version: 5.2
+X-Frame-Options: SAMEORIGIN
+X-AspNet-Version: 4.0.30319
+Set-Cookie: __RequestVerificationToken=[REDACTED]; path=/; HttpOnly
+X-SourceFiles: =?UTF-8?B?RDpcSVRfUHJvamVjdFxTb2Z0d2FyZV9UZXN0aW5nXFN0dWRlbnRfTWFuYWdlbWVudF9TeXN0ZW1cU3R1ZGVudF9NYW5hZ2VtZW50X1N5c3RlbVxBY2NvdW50XExvZ2lu?=
+X-Powered-By: ASP.NET
+Date: Fri, 11 Dec 2026 19:18:47 GMT
+Content-Length: 2822
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - Quản lý Sinh viên</title>
+    <link href="/Content/bootstrap.css" rel="stylesheet"/>
+<link href="/Content/site.css" rel="stylesheet"/>
+
+    <script src="/Scripts/modernizr-2.8.3.js"></script>
+
+</head>
+<body>
+    <nav class="navbar navbar-expand-md navbar-dark bg-primary">
+        <div class="container">
+            <span class="navbar-brand">Quản lý Sinh viên</span>
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#mainMenu"
+                    aria-controls="mainMenu" aria-expanded="false" aria-label="Mở menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainMenu">
+                
+            </div>
+        </div>
+    </nav>
+    <div class="container body-content">
+        
+        
+
+
+<div class="login-box card shadow-sm">
+    <div class="card-body p-4">
+        <h2 class="h4 mb-4 text-center">Đăng nhập</h2>
+<form action="/Account/Login" method="post"><input name="__RequestVerificationToken" type="hidden" value="[REDACTED]" /><input id="ReturnUrl" name="ReturnUrl" type="hidden" value="" />            <div class="mb-3">
+                <label class="form-label" for="Username">T&#234;n đăng nhập</label>
+                <input autofocus="autofocus" class="form-control" data-val="true" data-val-length="Tên đăng nhập tối đa 50 ký tự." data-val-length-max="50" data-val-required="Vui lòng nhập tên đăng nhập." id="Username" name="Username" type="text" value="" />
+                <span class="field-validation-valid text-danger" data-valmsg-for="Username" data-valmsg-replace="true"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="Password">Mật khẩu</label>
+                <input class="form-control" data-val="true" data-val-required="Vui lòng nhập mật khẩu." id="Password" name="Password" type="password" />
+                <span class="field-validation-valid text-danger" data-valmsg-for="Password" data-valmsg-replace="true"></span>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Đăng nhập</button>
+</form>    </div>
+</div>
+
+
+    </div>
+
+    <script src="/Scripts/jquery-3.7.0.js"></script>
+
+    <script src="/Scripts/bootstrap.js"></script>
+
+    
+    <script src="/Scripts/jquery.validate.js"></script>
+<script src="/Scripts/jquery.validate.unobtrusive.js"></script>
+
+
+</body>
+</html>
+
+
+==================== Bước 2 (admin) ====================
+HTTP/1.1 302 Found
+Cache-Control: private
+Pragma: no-cache
+Content-Type: text/html; charset=utf-8
+Expires: -1
+Location: /AdminSinhVien
+Server: Microsoft-IIS/10.0
+X-AspNetMvc-Version: 5.2
+X-AspNet-Version: 4.0.30319
+Set-Cookie: QLSV.Auth=[REDACTED]; path=/; HttpOnly
+X-SourceFiles: =?UTF-8?B?RDpcSVRfUHJvamVjdFxTb2Z0d2FyZV9UZXN0aW5nXFN0dWRlbnRfTWFuYWdlbWVudF9TeXN0ZW1cU3R1ZGVudF9NYW5hZ2VtZW50X1N5c3RlbVxBY2NvdW50XExvZ2lu?=
+X-Powered-By: ASP.NET
+Date: Fri, 11 Dec 2026 19:18:47 GMT
+Content-Length: 131
+
+<html><head><title>Object moved</title></head><body>
+<h2>Object moved to <a href="/AdminSinhVien">here</a>.</h2>
+</body></html>
+
+
+==================== Bước 3 (admin) ====================
+HTTP/1.1 200 OK
+Cache-Control: private, s-maxage=0
+Content-Type: text/html; charset=utf-8
+Vary: Accept-Encoding
+Server: Microsoft-IIS/10.0
+X-AspNetMvc-Version: 5.2
+X-Frame-Options: SAMEORIGIN
+X-AspNet-Version: 4.0.30319
+X-SourceFiles: =?UTF-8?B?RDpcSVRfUHJvamVjdFxTb2Z0d2FyZV9UZXN0aW5nXFN0dWRlbnRfTWFuYWdlbWVudF9TeXN0ZW1cU3R1ZGVudF9NYW5hZ2VtZW50X1N5c3RlbVxBZG1pblNpbmhWaWVu?=
+X-Powered-By: ASP.NET
+Date: Fri, 11 Dec 2026 19:18:48 GMT
+Content-Length: 27130
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh s&#225;ch sinh vi&#234;n - Quản lý Sinh viên</title>
+    <link href="/Content/bootstrap.css" rel="stylesheet"/>
+<link href="/Content/site.css" rel="stylesheet"/>
+
+    <script src="/Scripts/modernizr-2.8.3.js"></script>
+
+</head>
+<body>
+    <nav class="navbar navbar-expand-md navbar-dark bg-primary">
+        <div class="container">
+            <span class="navbar-brand">Quản lý Sinh viên</span>
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#mainMenu"
+                    aria-controls="mainMenu" aria-expanded="false" aria-label="Mở menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainMenu">
+                
+    <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="/AdminSinhVien">Sinh vi&#234;n</a></li>
+        <li class="nav-item"><a class="nav-link" href="/AdminLopHocPhan">Lớp học phần</a></li>
+    </ul>
+
+<form action="/Account/Logout" class="d-flex align-items-center ms-auto" method="post"><input name="__RequestVerificationToken" type="hidden" value="[REDACTED]" />                        <span class="navbar-text me-3">admin</span>
+                        <button type="submit" class="btn btn-outline-light btn-sm">Đăng xuất</button>
+</form>            </div>
+        </div>
+    </nav>
+    <div class="container body-content">
+        
+        
+
+
+
+
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Danh sách sinh viên</h2>
+    <a class="btn btn-primary" href="/AdminSinhVien/Create">Th&#234;m sinh vi&#234;n</a>
+</div>
+
+<form action="/AdminSinhVien" class="d-flex gap-2 mb-3" method="get">    <input type="text" name="keyword" value="" class="form-control" placeholder="Nhập mã SV, họ tên hoặc khoa" />
+    <button type="submit" class="btn btn-outline-primary">Tìm</button>
+</form>
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>Mã SV</th>
+                <th>Họ tên</th>
+                <th>Khoa</th>
+                <th>Giới tính</th>
+                <th>Số điện thoại</th>
+                <th>Email</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+                    <td>2210001</td>
+                    <td>Nguyễn Văn An</td>
+                    <td>CNTT</td>
+                    <td>Nam</td>
+                    <td>0912000001</td>
+                    <td>2210001@sv.truong.edu.vn</td>
+                    <td class="text-nowrap">
+                        <a class="btn btn-sm btn-outline-primary" href="/AdminSinhVien/Edit/2210001">Sửa</a>
+<form action="/AdminSinhVien/Delete/2210001" class="d-inline" method="post"><input name="__RequestVerificationToken" type="hidden" value="[REDACTED]" />                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                    data-confirm="Xóa sinh viên 2210001 – Nguyễn Văn An? Tài khoản và các lớp đã đăng ký của sinh viên cũng bị xóa."
+                                    onclick="return confirm(this.dataset.confirm);">
+                                Xóa
+                            </button>
+</form>                    </td>
+                </tr>
+                <tr>
+                    <td>2210002</td>
+                    <td>Trần Thị B&#236;nh</td>
+                    <td>CNTT</td>
+                    <td>Nữ</td>
+                    <td>0912000002</td>
+                    <td>2210002@sv.truong.edu.vn</td>
+                    <td class="text-nowrap">
+                        <a class="btn btn-sm btn-outline-primary" href="/AdminSinhVien/Edit/2210002">Sửa</a>
+<form action="/AdminSinhVien/Delete/2210002" class="d-inline" method="post"><input name="__RequestVerificationToken" type="hidden" value="[REDACTED]" />                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                    data-confirm="Xóa sinh viên 2210002 – Trần Thị B&#236;nh? Tài khoản và các lớp đã đăng ký của sinh viên cũng bị xóa."
+                                    onclick="return confirm(this.dataset.confirm);">
+                                Xóa
+                            </button>
+</form>                    </td>
+                </tr>
+                <tr>
+                    <td>2210003</td>
+                    <td>L&#234; Ho&#224;ng Cường</td>
+                    <td>CNTT</td>
+                    <td>Nam</td>
+                    <td>0912000003</td>
+                    <td>2210003@sv.truong.edu.vn</td>
+                    <td class="text-nowrap">
+                        <a class="btn btn-sm btn-outline-primary" href="/AdminSinhVien/Edit/2210003">Sửa</a>
+<form action="/AdminSinhVien/Delete/2210003" class="d-inline" method="post"><input name="__RequestVerificationToken" type="hidden" value="[REDACTED]" />                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                    data-confirm="Xóa sinh viên 2210003 – L&#234; Ho&#224;ng Cường? Tài khoản và các lớp đã đăng ký của sinh viên cũng bị xóa."
+                                    onclick="return confirm(this.dataset.confirm);">
+                                Xóa
+                            </button>
+</form>                    </td>
+                </tr>
+                <tr>
+                    <td>2210004</td>
+                    <td>Phạm Thị Dung</td>
+                    <td>CNTT</td>
+                    <td>Nữ</td>
+                    <td>0912000004</td>
+                    <td>2210004@sv.truong.edu.vn</td>
+                    <td class="text-nowrap">
+                        <a class="btn btn-sm btn-outline-primary" href="/AdminSinhVien/Edit/2210004">Sửa</a>
+<form action="/AdminSinhVien/Delete/2210004" class="d-inline" method="post"><input name="__RequestVerificationToken" type="hidden" value="[REDACTED]" />                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                    data-confirm="Xóa sinh viên 2210004 – Phạm Thị Dung? Tài khoản và các lớp đã đăng ký của sinh viên cũng bị xóa."
+                                    onclick="return confirm(this.dataset.confirm);">
+                                Xóa
+                            </button>
+</form>                    </td>
+                </tr>
+                <tr>
+                    <td>2210005</td>
+                    <td>Ho&#224;ng Minh Đức</td>
+                    <td>CNTT</td>
+                    <td>Nam</td>
+                    <td>0912000005</td>
+                    <td>2210005@sv.truong.edu.vn</td>
+                    <td class="text-nowrap">
+                        <a class="btn btn-sm btn-outline-primary" href="/AdminSinhVien/Edit/2210005">Sửa</a>
+<form action="/AdminSinhVien/Delete/2210005" class="d-inline" method="post"><input name="__RequestVerificationToken" type="hidden" value="[REDACTED]" />                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                    data-confirm="Xóa sinh viên 2210005 – Ho&#224;ng Minh Đức? Tài khoản và các lớp đã đăng ký của sinh viên cũng bị xóa."
+                                    onclick="return confirm(this.dataset.confirm);">
+                                Xóa
+                            </button>
+</form>                    </td>
+                </tr>
+                <tr>
+                    <td>2210006</td>
+                    <td>Vũ Thị Giang</td>
+                    <td>CNTT</td>
+                    <td>Nữ</td>
+                    <td>0912000006</td>
+                    <td>2210006@sv.truong.edu.vn</td>
+                    <td class="text-nowrap">
+                        <a class="btn btn-sm btn-outline-primary" href="/AdminSinhVien/Edit/2210006">Sửa</a>
+<form action="/AdminSinhVien/Delete/2210006" class="d-inline" method="post"><input name="__RequestVerificationToken" type="hidden" value="[REDACTED]" />                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                    data-confirm="Xóa sinh viên 2210006 – Vũ Thị Giang? Tài khoản và các lớp đã đăng ký của sinh viên cũng bị xóa."
+                                    onclick="return confirm(this.dataset.confirm);">
+                                Xóa
+                            </button>
+</form>                    </td>
+                </tr>
+                <tr>
+                    <td>2210007</td>
+                    <td>Đặng Quốc Huy</td>
+                    <td>CNTT</td>
+                    <td>Nam</td>
+                    <td>0912000007</td>
+                    <td>2210007@sv.truong.edu.vn</td>
+                    <td class="text-nowrap">
+                        <a class="btn btn-sm btn-outline-primary" href="/AdminSinhVien/Edit/2210007">Sửa</a>
+<form action="/AdminSinhVien/Delete/2210007" class="d-inline" method="post"><input name="__RequestVerificationToken" type="hidden" value="[REDACTED]" />                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                    data-confirm="Xóa sinh viên 2210007 – Đặng Quốc Huy? Tài khoản và các lớp đã đăng ký của sinh viên cũng bị xóa."
+                                    onclick="return confirm(this.dataset.confirm);">
+                                Xóa
+                            </button>
+</form>                    </td>
+                </tr>
+                <tr>
+                    <td>2210008</td>
+                    <td>B&#249;i Thị Hoa</td>
+                    <td>KT</td>
+                    <td>Nữ</td>
+                    <td>0912000008</td>
+                    <td>2210008@sv.truong.edu.vn</td>
+                    <td class="text-nowrap">
+                        <a class="btn btn-sm btn-outline-primary" href="/AdminSinhVien/Edit/2210008">Sửa</a>
+<form action="/AdminSinhVien/Delete/2210008" class="d-inline" method="post"><input name="__RequestVerificationToken" type="hidden" value="[REDACTED]" />                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                    data-confirm="Xóa sinh viên 2210008 – B&#249;i Thị Hoa? Tài khoản và các lớp đã đăng ký của sinh viên cũng bị xóa."
+                                    onclick="return confirm(this.dataset.confirm);">
+                                Xóa
+                            </button>
+</form>                    </td>
+                </tr>
+                <tr>
+                    <td>2210009</td>
+                    <td>Đỗ Văn Kh&#225;nh</td>
+                    <td>KT</td>
+                    <td>Nam</td>
+                    <td>0912000009</td>
+                    <td>2210009@sv.truong.edu.vn</td>
+                    <td class="text-nowrap">
+                        <a class="btn btn-sm btn-outline-primary" href="/AdminSinhVien/Edit/2210009">Sửa</a>
+<form action="/AdminSinhVien/Delete/2210009" class="d-inline" method="post"><input name="__RequestVerificationToken" type="hidden" value="[REDACTED]" />                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                    data-confirm="Xóa sinh viên 2210009 – Đỗ Văn Kh&#225;nh? Tài khoản và các lớp đã đăng ký của sinh viên cũng bị xóa."
+                                    onclick="return confirm(this.dataset.confirm);">
+                                Xóa
+                            </button>
+</form>                    </td>
+                </tr>
+                <tr>
+                    <td>2210010</td>
+                    <td>Ng&#244; Thị Lan</td>
+                    <td>KT</td>
+                    <td>Nữ</td>
+                    <td>0912000010</td>
+                    <td>2210010@sv.truong.edu.vn</td>
+                    <td class="text-nowrap">
+                        <a class="btn btn-sm btn-outline-primary" href="/AdminSinhVien/Edit/2210010">Sửa</a>
+<form action="/AdminSinhVien/Delete/2210010" class="d-inline" method="post"><input name="__RequestVerificationToken" type="hidden" value="[REDACTED]" />                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                    data-confirm="Xóa sinh viên 2210010 – Ng&#244; Thị Lan? Tài khoản và các lớp đã đăng ký của sinh viên cũng bị xóa."
+                                    onclick="return confirm(this.dataset.confirm);">
+                                Xóa
+                            </button>
+</form>                    </td>
+                </tr>
+                <tr>
+                    <td>2210011</td>
+                    <td>Dương Minh Long</td>
+                    <td>KT</td>
+                    <td>Nam</td>
+                    <td>0912000011</td>
+                    <td>2210011@sv.truong.edu.vn</td>
+                    <td class="text-nowrap">
+                        <a class="btn btn-sm btn-outline-primary" href="/AdminSinhVien/Edit/2210011">Sửa</a>
+<form action="/AdminSinhVien/Delete/2210011" class="d-inline" method="post"><input name="__RequestVerificationToken" type="hidden" value="[REDACTED]" />                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                    data-confirm="Xóa sinh viên 2210011 – Dương Minh Long? Tài khoản và các lớp đã đăng ký của sinh viên cũng bị xóa."
+                                    onclick="return confirm(this.dataset.confirm);">
+                                Xóa
+                            </button>
+</form>                    </td>
+                </tr>
+                <tr>
+                    <td>2210012</td>
+                    <td>L&#253; Thị Mai</td>
+                    <td>KT</td>
+                    <td>Nữ</td>
+                    <td>0912000012</td>
+                    <td>2210012@sv.truong.edu.vn</td>
+                    <td class="text-nowrap">
+                        <a class="btn btn-sm btn-outline-primary" href="/AdminSinhVien/Edit/2210012">Sửa</a>
+<form action="/AdminSinhVien/Delete/2210012" class="d-inline" method="post"><input name="__RequestVerificationToken" type="hidden" value="[REDACTED]" />                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                    data-confirm="Xóa sinh viên 2210012 – L&#253; Thị Mai? Tài khoản và các lớp đã đăng ký của sinh viên cũng bị xóa."
+                                    onclick="return confirm(this.dataset.confirm);">
+                                Xóa
+                            </button>
+</form>                    </td>
+                </tr>
+                <tr>
+                    <td>2210013</td>
+                    <td>Phan Văn Nam</td>
+                    <td>KT</td>
+                    <td>Nam</td>
+                    <td>0912000013</td>
+                    <td>2210013@sv.truong.edu.vn</td>
+                    <td class="text-nowrap">
+                        <a class="btn btn-sm btn-outline-primary" href="/AdminSinhVien/Edit/2210013">Sửa</a>
+<form action="/AdminSinhVien/Delete/2210013" class="d-inline" method="post"><input name="__RequestVerificationToken" type="hidden" value="[REDACTED]" />                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                    data-confirm="Xóa sinh viên 2210013 – Phan Văn Nam? Tài khoản và các lớp đã đăng ký của sinh viên cũng bị xóa."
+                                    onclick="return confirm(this.dataset.confirm);">
+                                Xóa
+                            </button>
+</form>                    </td>
+                </tr>
+                <tr>
+                    <td>2210014</td>
+                    <td>Trịnh Thị Oanh</td>
+                    <td>NN</td>
+                    <td>Nữ</td>
+                    <td>0912000014</td>
+                    <td>2210014@sv.truong.edu.vn</td>
+                    <td class="text-nowrap">
+                        <a class="btn btn-sm btn-outline-primary" href="/AdminSinhVien/Edit/2210014">Sửa</a>
+<form action="/AdminSinhVien/Delete/2210014" class="d-inline" method="post"><input name="__RequestVerificationToken" type="hidden" value="[REDACTED]" />                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                    data-confirm="Xóa sinh viên 2210014 – Trịnh Thị Oanh? Tài khoản và các lớp đã đăng ký của sinh viên cũng bị xóa."
+                                    onclick="return confirm(this.dataset.confirm);">
+                                Xóa
+                            </button>
+</form>                    </td>
+                </tr>
+                <tr>
+                    <td>2210015</td>
+                    <td>V&#245; Thanh Phong</td>
+                    <td>NN</td>
+                    <td>Nam</td>
+                    <td>0912000015</td>
+                    <td>2210015@sv.truong.edu.vn</td>
+                    <td class="text-nowrap">
+                        <a class="btn btn-sm btn-outline-primary" href="/AdminSinhVien/Edit/2210015">Sửa</a>
+<form action="/AdminSinhVien/Delete/2210015" class="d-inline" method="post"><input name="__RequestVerificationToken" type="hidden" value="[REDACTED]" />                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                    data-confirm="Xóa sinh viên 2210015 – V&#245; Thanh Phong? Tài khoản và các lớp đã đăng ký của sinh viên cũng bị xóa."
+                                    onclick="return confirm(this.dataset.confirm);">
+                                Xóa
+                            </button>
+</form>                    </td>
+                </tr>
+                <tr>
+                    <td>2210016</td>
+                    <td>Đinh Thị Quỳnh</td>
+                    <td>NN</td>
+                    <td>Nữ</td>
+                    <td>0912000016</td>
+                    <td>2210016@sv.truong.edu.vn</td>
+                    <td class="text-nowrap">
+                        <a class="btn btn-sm btn-outline-primary" href="/AdminSinhVien/Edit/2210016">Sửa</a>
+<form action="/AdminSinhVien/Delete/2210016" class="d-inline" method="post"><input name="__RequestVerificationToken" type="hidden" value="[REDACTED]" />                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                    data-confirm="Xóa sinh viên 2210016 – Đinh Thị Quỳnh? Tài khoản và các lớp đã đăng ký của sinh viên cũng bị xóa."
+                                    onclick="return confirm(this.dataset.confirm);">
+                                Xóa
+                            </button>
+</form>                    </td>
+                </tr>
+                <tr>
+                    <td>2210017</td>
+                    <td>Hồ Văn Sơn</td>
+                    <td>NN</td>
+                    <td>Nam</td>
+                    <td>0912000017</td>
+                    <td>2210017@sv.truong.edu.vn</td>
+                    <td class="text-nowrap">
+                        <a class="btn btn-sm btn-outline-primary" href="/AdminSinhVien/Edit/2210017">Sửa</a>
+<form action="/AdminSinhVien/Delete/2210017" class="d-inline" method="post"><input name="__RequestVerificationToken" type="hidden" value="[REDACTED]" />                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                    data-confirm="Xóa sinh viên 2210017 – Hồ Văn Sơn? Tài khoản và các lớp đã đăng ký của sinh viên cũng bị xóa."
+                                    onclick="return confirm(this.dataset.confirm);">
+                                Xóa
+                            </button>
+</form>                    </td>
+                </tr>
+                <tr>
+                    <td>2210018</td>
+                    <td>Mai Thị Thảo</td>
+                    <td>NN</td>
+                    <td>Nữ</td>
+                    <td>0912000018</td>
+                    <td>2210018@sv.truong.edu.vn</td>
+                    <td class="text-nowrap">
+                        <a class="btn btn-sm btn-outline-primary" href="/AdminSinhVien/Edit/2210018">Sửa</a>
+<form action="/AdminSinhVien/Delete/2210018" class="d-inline" method="post"><input name="__RequestVerificationToken" type="hidden" value="[REDACTED]" />                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                    data-confirm="Xóa sinh viên 2210018 – Mai Thị Thảo? Tài khoản và các lớp đã đăng ký của sinh viên cũng bị xóa."
+                                    onclick="return confirm(this.dataset.confirm);">
+                                Xóa
+                            </button>
+</form>                    </td>
+                </tr>
+                <tr>
+                    <td>2210019</td>
+                    <td>Tạ Quang Vinh</td>
+                    <td>NN</td>
+                    <td>Nam</td>
+                    <td>0912000019</td>
+                    <td>2210019@sv.truong.edu.vn</td>
+                    <td class="text-nowrap">
+                        <a class="btn btn-sm btn-outline-primary" href="/AdminSinhVien/Edit/2210019">Sửa</a>
+<form action="/AdminSinhVien/Delete/2210019" class="d-inline" method="post"><input name="__RequestVerificationToken" type="hidden" value="[REDACTED]" />                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                    data-confirm="Xóa sinh viên 2210019 – Tạ Quang Vinh? Tài khoản và các lớp đã đăng ký của sinh viên cũng bị xóa."
+                                    onclick="return confirm(this.dataset.confirm);">
+                                Xóa
+                            </button>
+</form>                    </td>
+                </tr>
+                <tr>
+                    <td>2210020</td>
+                    <td>Cao Thị Yến</td>
+                    <td>NN</td>
+                    <td>Nữ</td>
+                    <td>0912000020</td>
+                    <td>2210020@sv.truong.edu.vn</td>
+                    <td class="text-nowrap">
+                        <a class="btn btn-sm btn-outline-primary" href="/AdminSinhVien/Edit/2210020">Sửa</a>
+<form action="/AdminSinhVien/Delete/2210020" class="d-inline" method="post"><input name="__RequestVerificationToken" type="hidden" value="[REDACTED]" />                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                    data-confirm="Xóa sinh viên 2210020 – Cao Thị Yến? Tài khoản và các lớp đã đăng ký của sinh viên cũng bị xóa."
+                                    onclick="return confirm(this.dataset.confirm);">
+                                Xóa
+                            </button>
+</form>                    </td>
+                </tr>
+        </tbody>
+    </table>
+    <p>Tổng: 20 sinh viên</p>
+
+
+
+    </div>
+
+    <script src="/Scripts/jquery-3.7.0.js"></script>
+
+    <script src="/Scripts/bootstrap.js"></script>
+
+    
+    
+
+</body>
+</html>
+
+
+==================== Bước 4 (admin) ====================
+HTTP/1.1 302 Found
+Cache-Control: private
+Location: http://localhost:39357/Account/Login?ReturnUrl=%2FDangKy%2FRegister
+Server: Microsoft-IIS/10.0
+X-AspNetMvc-Version: 5.2
+X-AspNet-Version: 4.0.30319
+X-SourceFiles: =?UTF-8?B?RDpcSVRfUHJvamVjdFxTb2Z0d2FyZV9UZXN0aW5nXFN0dWRlbnRfTWFuYWdlbWVudF9TeXN0ZW1cU3R1ZGVudF9NYW5hZ2VtZW50X1N5c3RlbVxEYW5nS3lcUmVnaXN0ZXI=?=
+X-Powered-By: ASP.NET
+Date: Fri, 11 Dec 2026 19:18:48 GMT
+Content-Length: 0
+

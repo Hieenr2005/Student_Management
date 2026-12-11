@@ -1,0 +1,277 @@
+# Test Case: TC_GR1_08
+# Thời điểm: 2026-12-12 02:18:38
+# Gửi qua Burp Proxy 127.0.0.1:8080 tới http://localhost:39357
+# Cookie, anti-forgery token và mật khẩu thật đã che bằng [REDACTED].
+
+
+==================== Bước 1 (anon) ====================
+HTTP/1.1 302 Found
+Cache-Control: private
+Location: http://localhost:39357/Account/Login?ReturnUrl=%2FHoSo
+Server: Microsoft-IIS/10.0
+X-AspNetMvc-Version: 5.2
+X-AspNet-Version: 4.0.30319
+X-SourceFiles: =?UTF-8?B?RDpcSVRfUHJvamVjdFxTb2Z0d2FyZV9UZXN0aW5nXFN0dWRlbnRfTWFuYWdlbWVudF9TeXN0ZW1cU3R1ZGVudF9NYW5hZ2VtZW50X1N5c3RlbVxIb1Nv?=
+X-Powered-By: ASP.NET
+Date: Fri, 11 Dec 2026 19:18:29 GMT
+Content-Length: 0
+
+
+
+==================== Bước 2 (anon) ====================
+HTTP/1.1 200 OK
+Cache-Control: private
+Content-Type: text/html; charset=utf-8
+Vary: Accept-Encoding
+Server: Microsoft-IIS/10.0
+X-AspNetMvc-Version: 5.2
+X-Frame-Options: SAMEORIGIN
+X-AspNet-Version: 4.0.30319
+Set-Cookie: __RequestVerificationToken=[REDACTED]; path=/; HttpOnly
+X-SourceFiles: =?UTF-8?B?RDpcSVRfUHJvamVjdFxTb2Z0d2FyZV9UZXN0aW5nXFN0dWRlbnRfTWFuYWdlbWVudF9TeXN0ZW1cU3R1ZGVudF9NYW5hZ2VtZW50X1N5c3RlbVxBY2NvdW50XExvZ2lu?=
+X-Powered-By: ASP.NET
+Date: Fri, 11 Dec 2026 19:18:29 GMT
+Content-Length: 2827
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - Quản lý Sinh viên</title>
+    <link href="/Content/bootstrap.css" rel="stylesheet"/>
+<link href="/Content/site.css" rel="stylesheet"/>
+
+    <script src="/Scripts/modernizr-2.8.3.js"></script>
+
+</head>
+<body>
+    <nav class="navbar navbar-expand-md navbar-dark bg-primary">
+        <div class="container">
+            <span class="navbar-brand">Quản lý Sinh viên</span>
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#mainMenu"
+                    aria-controls="mainMenu" aria-expanded="false" aria-label="Mở menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainMenu">
+                
+            </div>
+        </div>
+    </nav>
+    <div class="container body-content">
+        
+        
+
+
+<div class="login-box card shadow-sm">
+    <div class="card-body p-4">
+        <h2 class="h4 mb-4 text-center">Đăng nhập</h2>
+<form action="/Account/Login" method="post"><input name="__RequestVerificationToken" type="hidden" value="[REDACTED]" /><input id="ReturnUrl" name="ReturnUrl" type="hidden" value="/HoSo" />            <div class="mb-3">
+                <label class="form-label" for="Username">T&#234;n đăng nhập</label>
+                <input autofocus="autofocus" class="form-control" data-val="true" data-val-length="Tên đăng nhập tối đa 50 ký tự." data-val-length-max="50" data-val-required="Vui lòng nhập tên đăng nhập." id="Username" name="Username" type="text" value="" />
+                <span class="field-validation-valid text-danger" data-valmsg-for="Username" data-valmsg-replace="true"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="Password">Mật khẩu</label>
+                <input class="form-control" data-val="true" data-val-required="Vui lòng nhập mật khẩu." id="Password" name="Password" type="password" />
+                <span class="field-validation-valid text-danger" data-valmsg-for="Password" data-valmsg-replace="true"></span>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Đăng nhập</button>
+</form>    </div>
+</div>
+
+
+    </div>
+
+    <script src="/Scripts/jquery-3.7.0.js"></script>
+
+    <script src="/Scripts/bootstrap.js"></script>
+
+    
+    <script src="/Scripts/jquery.validate.js"></script>
+<script src="/Scripts/jquery.validate.unobtrusive.js"></script>
+
+
+</body>
+</html>
+
+
+==================== Bước 3 (anon) ====================
+HTTP/1.1 200 OK
+Cache-Control: private
+Content-Type: text/html; charset=utf-8
+Vary: Accept-Encoding
+Server: Microsoft-IIS/10.0
+X-AspNetMvc-Version: 5.2
+X-Frame-Options: SAMEORIGIN
+X-AspNet-Version: 4.0.30319
+X-SourceFiles: =?UTF-8?B?RDpcSVRfUHJvamVjdFxTb2Z0d2FyZV9UZXN0aW5nXFN0dWRlbnRfTWFuYWdlbWVudF9TeXN0ZW1cU3R1ZGVudF9NYW5hZ2VtZW50X1N5c3RlbVxBY2NvdW50XExvZ2lu?=
+X-Powered-By: ASP.NET
+Date: Fri, 11 Dec 2026 19:18:29 GMT
+Content-Length: 2822
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - Quản lý Sinh viên</title>
+    <link href="/Content/bootstrap.css" rel="stylesheet"/>
+<link href="/Content/site.css" rel="stylesheet"/>
+
+    <script src="/Scripts/modernizr-2.8.3.js"></script>
+
+</head>
+<body>
+    <nav class="navbar navbar-expand-md navbar-dark bg-primary">
+        <div class="container">
+            <span class="navbar-brand">Quản lý Sinh viên</span>
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#mainMenu"
+                    aria-controls="mainMenu" aria-expanded="false" aria-label="Mở menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainMenu">
+                
+            </div>
+        </div>
+    </nav>
+    <div class="container body-content">
+        
+        
+
+
+<div class="login-box card shadow-sm">
+    <div class="card-body p-4">
+        <h2 class="h4 mb-4 text-center">Đăng nhập</h2>
+<form action="/Account/Login" method="post"><input name="__RequestVerificationToken" type="hidden" value="[REDACTED]" /><input id="ReturnUrl" name="ReturnUrl" type="hidden" value="" />            <div class="mb-3">
+                <label class="form-label" for="Username">T&#234;n đăng nhập</label>
+                <input autofocus="autofocus" class="form-control" data-val="true" data-val-length="Tên đăng nhập tối đa 50 ký tự." data-val-length-max="50" data-val-required="Vui lòng nhập tên đăng nhập." id="Username" name="Username" type="text" value="" />
+                <span class="field-validation-valid text-danger" data-valmsg-for="Username" data-valmsg-replace="true"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="Password">Mật khẩu</label>
+                <input class="form-control" data-val="true" data-val-required="Vui lòng nhập mật khẩu." id="Password" name="Password" type="password" />
+                <span class="field-validation-valid text-danger" data-valmsg-for="Password" data-valmsg-replace="true"></span>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Đăng nhập</button>
+</form>    </div>
+</div>
+
+
+    </div>
+
+    <script src="/Scripts/jquery-3.7.0.js"></script>
+
+    <script src="/Scripts/bootstrap.js"></script>
+
+    
+    <script src="/Scripts/jquery.validate.js"></script>
+<script src="/Scripts/jquery.validate.unobtrusive.js"></script>
+
+
+</body>
+</html>
+
+
+==================== Bước 4 (anon) ====================
+HTTP/1.1 302 Found
+Cache-Control: private
+Pragma: no-cache
+Content-Type: text/html; charset=utf-8
+Expires: -1
+Location: /HoSo
+Server: Microsoft-IIS/10.0
+X-AspNetMvc-Version: 5.2
+X-AspNet-Version: 4.0.30319
+Set-Cookie: QLSV.Auth=[REDACTED]; path=/; HttpOnly
+X-SourceFiles: =?UTF-8?B?RDpcSVRfUHJvamVjdFxTb2Z0d2FyZV9UZXN0aW5nXFN0dWRlbnRfTWFuYWdlbWVudF9TeXN0ZW1cU3R1ZGVudF9NYW5hZ2VtZW50X1N5c3RlbVxBY2NvdW50XExvZ2lu?=
+X-Powered-By: ASP.NET
+Date: Fri, 11 Dec 2026 19:18:29 GMT
+Content-Length: 122
+
+<html><head><title>Object moved</title></head><body>
+<h2>Object moved to <a href="/HoSo">here</a>.</h2>
+</body></html>
+
+
+==================== Bước 5 (anon) ====================
+HTTP/1.1 200 OK
+Cache-Control: private, s-maxage=0
+Content-Type: text/html; charset=utf-8
+Vary: Accept-Encoding
+Server: Microsoft-IIS/10.0
+X-AspNetMvc-Version: 5.2
+X-Frame-Options: SAMEORIGIN
+X-AspNet-Version: 4.0.30319
+X-SourceFiles: =?UTF-8?B?RDpcSVRfUHJvamVjdFxTb2Z0d2FyZV9UZXN0aW5nXFN0dWRlbnRfTWFuYWdlbWVudF9TeXN0ZW1cU3R1ZGVudF9NYW5hZ2VtZW50X1N5c3RlbVxIb1Nv?=
+X-Powered-By: ASP.NET
+Date: Fri, 11 Dec 2026 19:18:38 GMT
+Content-Length: 2518
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồ sơ - Quản lý Sinh viên</title>
+    <link href="/Content/bootstrap.css" rel="stylesheet"/>
+<link href="/Content/site.css" rel="stylesheet"/>
+
+    <script src="/Scripts/modernizr-2.8.3.js"></script>
+
+</head>
+<body>
+    <nav class="navbar navbar-expand-md navbar-dark bg-primary">
+        <div class="container">
+            <span class="navbar-brand">Quản lý Sinh viên</span>
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#mainMenu"
+                    aria-controls="mainMenu" aria-expanded="false" aria-label="Mở menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainMenu">
+                
+    <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="/DangKy">Lớp đang mở</a></li>
+        <li class="nav-item"><a class="nav-link" href="/DangKy/DaDangKy">Lớp đ&#227; đăng k&#253;</a></li>
+        <li class="nav-item"><a class="nav-link" href="/HoSo">Hồ sơ</a></li>
+    </ul>
+
+<form action="/Account/Logout" class="d-flex align-items-center ms-auto" method="post"><input name="__RequestVerificationToken" type="hidden" value="[REDACTED]" />                        <span class="navbar-text me-3">2210005</span>
+                        <button type="submit" class="btn btn-outline-light btn-sm">Đăng xuất</button>
+</form>            </div>
+        </div>
+    </nav>
+    <div class="container body-content">
+        
+        
+
+
+
+
+
+<h2>Hồ sơ sinh viên</h2>
+
+<table class="table table-bordered w-auto">
+    <tr><th>M&#227; sinh vi&#234;n</th><td>2210005</td></tr>
+    <tr><th>Họ t&#234;n</th><td>Ho&#224;ng Minh Đức</td></tr>
+    <tr><th>Khoa</th><td>CNTT</td></tr>
+    <tr><th>Giới t&#237;nh</th><td>Nam</td></tr>
+    <tr><th>Số điện thoại</th><td>0912000005</td></tr>
+    <tr><th>Email</th><td>2210005@sv.truong.edu.vn</td></tr>
+</table>
+
+<a class="btn btn-primary" href="/HoSo/Edit">Sửa</a>
+
+
+
+    </div>
+
+    <script src="/Scripts/jquery-3.7.0.js"></script>
+
+    <script src="/Scripts/bootstrap.js"></script>
+
+    
+    
+
+</body>
+</html>

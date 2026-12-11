@@ -1,0 +1,70 @@
+﻿ThoiDiem
+--------
+2026-12-12 02:39:32.517
+SinhVien TaiKhoan LopHocPhan DangKyHocPhan GiangVien
+-------- -------- ---------- ------------- ---------
+20 21 6 9 3
+StudentId TenSV Khoa Gender SoDT Email
+--------- ----- ---- ------ ---- -----
+2210001 Nguyễn Văn An CNTT Nam 0912000001 2210001@sv.truong.edu.vn
+2210002 Trần Thị Bình CNTT Nữ 0912000002 2210002@sv.truong.edu.vn
+2210003 Lê Hoàng Cường CNTT Nam 0912000003 2210003@sv.truong.edu.vn
+2210004 Phạm Thị Dung CNTT Nữ 0912000004 2210004@sv.truong.edu.vn
+2210005 Hoàng Minh Đức CNTT Nam 0912000005 2210005@sv.truong.edu.vn
+2210006 Vũ Thị Giang CNTT Nữ 0912000006 2210006@sv.truong.edu.vn
+2210007 Đặng Quốc Huy CNTT Nam 0912000007 2210007@sv.truong.edu.vn
+2210008 Bùi Thị Hoa KT Nữ 0912000008 2210008@sv.truong.edu.vn
+2210009 Đỗ Văn Khánh KT Nam 0912000009 2210009@sv.truong.edu.vn
+2210010 Ngô Thị Lan KT Nữ 0912000010 2210010@sv.truong.edu.vn
+2210011 Dương Minh Long KT Nam 0912000011 2210011@sv.truong.edu.vn
+2210012 Lý Thị Mai KT Nữ 0912000012 2210012@sv.truong.edu.vn
+2210013 Phan Văn Nam KT Nam 0912000013 2210013@sv.truong.edu.vn
+2210014 Trịnh Thị Oanh NN Nữ 0912000014 2210014@sv.truong.edu.vn
+2210015 Võ Thanh Phong NN Nam 0912000015 2210015@sv.truong.edu.vn
+2210016 Đinh Thị Quỳnh NN Nữ 0912000016 2210016@sv.truong.edu.vn
+2210017 Hồ Văn Sơn NN Nam 0912000017 2210017@sv.truong.edu.vn
+2210018 Mai Thị Thảo NN Nữ 0912000018 2210018@sv.truong.edu.vn
+2210019 Tạ Quang Vinh NN Nam 0912000019 2210019@sv.truong.edu.vn
+2210020 Cao Thị Yến NN Nữ 0912000020 2210020@sv.truong.edu.vn
+Username VaiTro StudentId
+-------- ------ ---------
+2210001 SinhVien 2210001
+2210002 SinhVien 2210002
+2210003 SinhVien 2210003
+2210004 SinhVien 2210004
+2210005 SinhVien 2210005
+2210006 SinhVien 2210006
+2210007 SinhVien 2210007
+2210008 SinhVien 2210008
+2210009 SinhVien 2210009
+2210010 SinhVien 2210010
+2210011 SinhVien 2210011
+2210012 SinhVien 2210012
+2210013 SinhVien 2210013
+2210014 SinhVien 2210014
+2210015 SinhVien 2210015
+2210016 SinhVien 2210016
+2210017 SinhVien 2210017
+2210018 SinhVien 2210018
+2210019 SinhVien 2210019
+2210020 SinhVien 2210020
+admin Admin NULL
+ClassId TenMon SiSoToiDa GiangVienId DaDangKy
+------- ------ --------- ----------- --------
+101 Lập trình C# 40 1 2
+102 Cơ sở dữ liệu 40 2 1
+103 Kiểm thử phần mềm 35 3 1
+104 Lập trình Web 45 1 1
+105 Nguyên lý kế toán 50 2 2
+106 Tiếng Anh chuyên ngành 3 3 2
+StudentId ClassId
+--------- -------
+2210001 101
+2210002 101
+2210001 102
+2210002 103
+2210003 104
+2210008 105
+2210009 105
+2210014 106
+2210015 106

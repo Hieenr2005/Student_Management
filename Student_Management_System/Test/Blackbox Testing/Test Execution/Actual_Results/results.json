@@ -1,0 +1,1293 @@
+{
+ "TC_GR1_03": {
+  "status": "PASS",
+  "actual": "HTTP 200; thông báo: ['Tên đăng nhập hoặc mật khẩu không đúng.']; ô Username = '2210005'; cookie QLSV.Auth: không",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR1_03_Wrong_Password_Request.txt",
+   "Evidence/API_Responses/TC_GR1_03_Wrong_Password_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:18:29"
+ },
+ "TC_GR1_04": {
+  "status": "PASS",
+  "actual": "HTTP 200; thông báo: ['Tên đăng nhập hoặc mật khẩu không đúng.']; cookie QLSV.Auth: không",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR1_04_Unknown_User_Request.txt",
+   "Evidence/API_Responses/TC_GR1_04_Unknown_User_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:18:29"
+ },
+ "TC_GR1_07": {
+  "status": "PASS",
+  "actual": "HTTP 200; thông báo: ['Vui lòng nhập tên đăng nhập.', 'Vui lòng nhập mật khẩu.']; cookie QLSV.Auth: không",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR1_07_Empty_Fields_Server_Request.txt",
+   "Evidence/API_Responses/TC_GR1_07_Empty_Fields_Server_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:18:30"
+ },
+ "TC_GR1_08": {
+  "status": "PASS",
+  "actual": "GET /HoSo (chưa đăng nhập) → 302, Location /Account/Login?ReturnUrl=%2FHoSo; trang Đăng nhập có ReturnUrl ẩn = '/HoSo'; POST đăng nhập → 302, Location /HoSo; GET /HoSo → 200, có '2210005' và 'Hoàng Minh Đức': True",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR1_08_ReturnUrl_Internal_Request.txt",
+   "Evidence/API_Responses/TC_GR1_08_ReturnUrl_Internal_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:18:38"
+ },
+ "TC_GR1_09": {
+  "status": "PASS",
+  "actual": "POST đăng nhập admin với ReturnUrl ngoài → 302, Location /AdminSinhVien",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR1_09_ReturnUrl_External_Request.txt",
+   "Evidence/API_Responses/TC_GR1_09_ReturnUrl_External_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:18:39"
+ },
+ "TC_GR1_10": {
+  "status": "PASS",
+  "actual": "admin GET /Account/Login → 302, Location /AdminSinhVien; 2210005 GET /Account/Login → 302, Location /DangKy",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR1_10_Login_When_Logged_In_Request.txt",
+   "Evidence/API_Responses/TC_GR1_10_Login_When_Logged_In_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:18:40"
+ },
+ "TC_GR1_11": {
+  "status": "PASS",
+  "actual": "trang nhận được: HTTP 200, tiêu đề 'Đăng nhập', có form Tên đăng nhập/Mật khẩu: True",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR1_11_Root_Url_Request.txt",
+   "Evidence/API_Responses/TC_GR1_11_Root_Url_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:18:40"
+ },
+ "TC_GR1_12": {
+  "status": "PASS",
+  "actual": "POST /Account/Login không token → HTTP 500, Location '', cookie QLSV.Auth: không; nội dung lỗi: The required anti-forgery cookie \"__RequestVerificationToken\" is not present.",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR1_12_Login_No_Token_Request.txt",
+   "Evidence/API_Responses/TC_GR1_12_Login_No_Token_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:18:40"
+ },
+ "TC_GR1_13": {
+  "status": "PASS",
+  "actual": "HTTP 200; thông báo: ['Tên đăng nhập hoặc mật khẩu không đúng.']; cookie QLSV.Auth: không",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR1_13_SQL_Like_Input_Request.txt",
+   "Evidence/API_Responses/TC_GR1_13_SQL_Like_Input_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:18:40"
+ },
+ "TC_GR2_02": {
+  "status": "PASS",
+  "actual": "POST /Account/Logout → 302, Location /Account/Login; Set-Cookie xóa QLSV.Auth (rỗng, hết hạn 1970): True; trang sau: thông báo ['Bạn đã đăng xuất.']",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR2_02_Logout_Student_Request.txt",
+   "Evidence/API_Responses/TC_GR2_02_Logout_Student_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:18:43"
+ },
+ "TC_GR2_03": {
+  "status": "PASS",
+  "actual": "cookie QLSV.Auth còn trong phiên: không; GET /DangKy → HTTP 302, Location: /Account/Login?ReturnUrl=%2FDangKy",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR2_03_Access_After_Logout_Request.txt",
+   "Evidence/API_Responses/TC_GR2_03_Access_After_Logout_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:18:43"
+ },
+ "TC_GR2_04": {
+  "status": "PASS",
+  "actual": "GET /Account/Logout → HTTP 404, Location '', Set-Cookie: không; sau đó GET /AdminSinhVien → HTTP 200, tiêu đề 'Danh sách sinh viên'",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR2_04_Logout_Via_GET_Request.txt",
+   "Evidence/API_Responses/TC_GR2_04_Logout_Via_GET_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:18:44"
+ },
+ "TC_GR2_05": {
+  "status": "PASS",
+  "actual": "POST /Account/Logout không token → HTTP 500, Location ''; sau đó GET /AdminSinhVien → HTTP 200, tiêu đề 'Danh sách sinh viên'",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR2_05_Logout_No_Token_Request.txt",
+   "Evidence/API_Responses/TC_GR2_05_Logout_No_Token_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:18:45"
+ },
+ "TC_GR3_01": {
+  "status": "PASS",
+  "actual": "GET /AdminSinhVien → 302, Location /Account/Login?ReturnUrl=%2FAdminSinhVien",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR3_01_Anon_AdminSinhVien_Request.txt",
+   "Evidence/API_Responses/TC_GR3_01_Anon_AdminSinhVien_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:18:45"
+ },
+ "TC_GR3_02": {
+  "status": "PASS",
+  "actual": "GET /AdminLopHocPhan → HTTP 302, Location: /Account/Login?ReturnUrl=%2FAdminLopHocPhan; GET /AdminLopSinhVien/Index/101 → HTTP 302, Location: /Account/Login?ReturnUrl=%2FAdminLopSinhVien%2FIndex%2F101",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR3_02_Anon_Admin_Class_Pages_Request.txt",
+   "Evidence/API_Responses/TC_GR3_02_Anon_Admin_Class_Pages_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:18:46"
+ },
+ "TC_GR3_03": {
+  "status": "PASS",
+  "actual": "GET /DangKy → HTTP 302, Location: /Account/Login?ReturnUrl=%2FDangKy; GET /DangKy/DaDangKy → HTTP 302, Location: /Account/Login?ReturnUrl=%2FDangKy%2FDaDangKy; GET /HoSo → HTTP 302, Location: /Account/Login?ReturnUrl=%2FHoSo",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR3_03_Anon_Student_Pages_Request.txt",
+   "Evidence/API_Responses/TC_GR3_03_Anon_Student_Pages_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:18:46"
+ },
+ "TC_GR3_04": {
+  "status": "PASS",
+  "actual": "POST /DangKy/Register (ẩn danh, token từ trang Đăng nhập) → 302, Location /Account/Login?ReturnUrl=%2FDangKy%2FRegister; số dòng DangKyHocPhan trước/sau: 9/9",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR3_04_Anon_Register_POST_Request.txt",
+   "Evidence/API_Responses/TC_GR3_04_Anon_Register_POST_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:18:46"
+ },
+ "TC_GR3_05": {
+  "status": "PASS",
+  "actual": "GET /AdminSinhVien → HTTP 302, Location: /Account/Login?ReturnUrl=%2FAdminSinhVien; GET /AdminLopHocPhan → HTTP 302, Location: /Account/Login?ReturnUrl=%2FAdminLopHocPhan; GET /AdminLopSinhVien/Index/101 → HTTP 302, Location: /Account/Login?ReturnUrl=%2FAdminLopSinhVien%2FIndex%2F101",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR3_05_Student_Admin_Pages_Request.txt",
+   "Evidence/API_Responses/TC_GR3_05_Student_Admin_Pages_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:18:47"
+ },
+ "TC_GR3_06": {
+  "status": "PASS",
+  "actual": "POST /AdminSinhVien/Delete/2210020 bằng phiên 2210005 → 302, Location /Account/Login?ReturnUrl=%2FAdminSinhVien%2FDelete%2F2210020; 2210020 còn trong CSDL: True",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR3_06_Student_Delete_POST_Request.txt",
+   "Evidence/API_Responses/TC_GR3_06_Student_Delete_POST_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:18:47"
+ },
+ "TC_GR3_07": {
+  "status": "PASS",
+  "actual": "GET /DangKy → HTTP 302, Location: /Account/Login?ReturnUrl=%2FDangKy; GET /DangKy/DaDangKy → HTTP 302, Location: /Account/Login?ReturnUrl=%2FDangKy%2FDaDangKy; GET /HoSo → HTTP 302, Location: /Account/Login?ReturnUrl=%2FHoSo",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR3_07_Admin_Student_Pages_Request.txt",
+   "Evidence/API_Responses/TC_GR3_07_Admin_Student_Pages_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:18:48"
+ },
+ "TC_GR3_08": {
+  "status": "PASS",
+  "actual": "POST /DangKy/Register bằng phiên admin → 302, Location /Account/Login?ReturnUrl=%2FDangKy%2FRegister; DangKyHocPhan trước/sau: 9/9",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR3_08_Admin_Register_POST_Request.txt",
+   "Evidence/API_Responses/TC_GR3_08_Admin_Register_POST_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:18:48"
+ },
+ "TC_GR1_05": {
+  "status": "PASS",
+  "actual": "Trình duyệt hiện 'Vui lòng nhập tên đăng nhập.' dưới ô Tên đăng nhập, URL vẫn /Account/Login, không có POST nào được gửi (validation phía trình duyệt chặn).",
+  "evidence": [
+   "Evidence/Screenshots/TC_GR1_05_PASS.png"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:19:58"
+ },
+ "TC_GR1_06": {
+  "status": "PASS",
+  "actual": "Trình duyệt hiện 'Vui lòng nhập mật khẩu.' dưới ô Mật khẩu, URL vẫn /Account/Login, không gửi POST.",
+  "evidence": [
+   "Evidence/Screenshots/TC_GR1_06_PASS.png"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:20:00"
+ },
+ "TC_GR1_01": {
+  "status": "PASS",
+  "actual": "Sau khi bấm Đăng nhập chuyển tới /AdminSinhVien (tiêu đề 'Danh sách sinh viên'); menu 'Sinh viên', 'Lớp học phần'; góc phải 'admin' và nút 'Đăng xuất'; trình duyệt có cookie QLSV.Auth.",
+  "evidence": [
+   "Evidence/Screenshots/TC_GR1_01_PASS.png"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:20:01"
+ },
+ "TC_GR2_01": {
+  "status": "PASS",
+  "actual": "Bấm 'Đăng xuất' → về /Account/Login, hộp xanh 'Bạn đã đăng xuất.'; menu trống, không còn tên người dùng; cookie QLSV.Auth đã bị xóa khỏi trình duyệt.",
+  "evidence": [
+   "Evidence/Screenshots/TC_GR2_01_PASS.png"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:20:03"
+ },
+ "TC_GR1_02": {
+  "status": "PASS",
+  "actual": "Đăng nhập 2210005 → chuyển tới /DangKy (tiêu đề 'Lớp học phần đang mở'); menu 'Lớp đang mở', 'Lớp đã đăng ký', 'Hồ sơ'; góc phải '2210005' và 'Đăng xuất'.",
+  "evidence": [
+   "Evidence/Screenshots/TC_GR1_02_PASS.png"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:20:04"
+ },
+ "TC_GR3_09": {
+  "status": "PASS",
+  "actual": "Admin: menu chỉ có 'Sinh viên', 'Lớp học phần'. Sinh viên 2210005: menu chỉ có 'Lớp đang mở', 'Lớp đã đăng ký', 'Hồ sơ'. Không có mục của vai trò kia.",
+  "evidence": [
+   "Evidence/Screenshots/TC_GR1_01_PASS.png",
+   "Evidence/Screenshots/TC_GR1_02_PASS.png"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:20:05"
+ },
+ "TC_GR4_02": {
+  "status": "PASS",
+  "actual": "keyword='2210005' → HTTP 200, 1 dòng [2210005], 'Tổng: 1 sinh viên'",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR4_02_Search_Exact_Id_Request.txt",
+   "Evidence/API_Responses/TC_GR4_02_Search_Exact_Id_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:20:13"
+ },
+ "TC_GR4_03": {
+  "status": "PASS",
+  "actual": "keyword='221001' → HTTP 200, 10 dòng [2210010, 2210011, 2210012, 2210013, 2210014, 2210015, 2210016, 2210017, 2210018, 2210019], 'Tổng: 10 sinh viên'; CSDL có 10 mã chứa '221001'",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR4_03_Search_Partial_Id_Request.txt",
+   "Evidence/API_Responses/TC_GR4_03_Search_Partial_Id_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:20:14"
+ },
+ "TC_GR4_04": {
+  "status": "PASS",
+  "actual": "keyword='Thị' → HTTP 200, 10 dòng [2210002, 2210004, 2210006, 2210008, 2210010, 2210012, 2210014, 2210016, 2210018, 2210020], 'Tổng: 10 sinh viên'; CSDL có 10 họ tên chứa 'Thị'",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR4_04_Search_Name_Request.txt",
+   "Evidence/API_Responses/TC_GR4_04_Search_Name_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:20:15"
+ },
+ "TC_GR4_05": {
+  "status": "PASS",
+  "actual": "keyword='KT' → HTTP 200, 6 dòng [2210008, 2210009, 2210010, 2210011, 2210012, 2210013], 'Tổng: 6 sinh viên'; khoa của các dòng: ['KT']",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR4_05_Search_Khoa_Request.txt",
+   "Evidence/API_Responses/TC_GR4_05_Search_Khoa_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:20:15"
+ },
+ "TC_GR4_06": {
+  "status": "PASS",
+  "actual": "keyword='nguyễn văn an' → HTTP 200, 1 dòng [2210001], 'Tổng: 1 sinh viên'; keyword='NGUYỄN VĂN AN' → HTTP 200, 1 dòng [2210001], 'Tổng: 1 sinh viên'",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR4_06_Search_Case_Insensitive_Request.txt",
+   "Evidence/API_Responses/TC_GR4_06_Search_Case_Insensitive_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:20:15"
+ },
+ "TC_GR4_07": {
+  "status": "PASS",
+  "actual": "keyword='   ' → HTTP 200, 20 dòng [2210001, 2210002, 2210003, '…'], 'Tổng: 20 sinh viên'; CSDL có 20 sinh viên; có nút 'Xóa lọc': False",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR4_07_Search_Whitespace_Request.txt",
+   "Evidence/API_Responses/TC_GR4_07_Search_Whitespace_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:20:16"
+ },
+ "TC_GR4_08": {
+  "status": "PASS",
+  "actual": "keyword='zzzzkhongco' → HTTP 200, 0 dòng []; thông báo: ['Không tìm thấy sinh viên phù hợp.']; có bảng: False",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR4_08_Search_No_Result_Request.txt",
+   "Evidence/API_Responses/TC_GR4_08_Search_No_Result_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:20:16"
+ },
+ "TC_GR4_10": {
+  "status": "PASS",
+  "actual": "keyword='%' → HTTP 200, 0 dòng []; keyword=\"'\" → HTTP 200, 0 dòng []; keyword='_' → HTTP 200, 0 dòng []",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR4_10_Search_Special_Chars_Request.txt",
+   "Evidence/API_Responses/TC_GR4_10_Search_Special_Chars_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:20:17"
+ },
+ "TC_GR4_01": {
+  "status": "PASS",
+  "actual": "Tiêu đề 'Danh sách sinh viên', có nút 'Thêm sinh viên'; cột: Mã SV, Họ tên, Khoa, Giới tính, Số điện thoại, Email, Thao tác; 20 dòng 2210001→2210020 tăng dần; mọi dòng có 'Sửa' và 'Xóa'; dòng 'Tổng: 20 sinh viên' (CSDL có 20 sinh viên).",
+  "evidence": [
+   "Evidence/Screenshots/TC_GR4_01_PASS.png"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:20:43"
+ },
+ "TC_GR4_09": {
+  "status": "PASS",
+  "actual": "Nhập 'CNTT' bấm Tìm → URL ?keyword=CNTT, ô tìm kiếm vẫn 'CNTT', có nút 'Xóa lọc', 7 dòng đều khoa CNTT (CSDL có 7). Bấm 'Xóa lọc' → về /AdminSinhVien, ô trống, 20 dòng, nút 'Xóa lọc' biến mất.",
+  "evidence": [
+   "Evidence/Screenshots/TC_GR4_09_PASS.png",
+   "Evidence/Screenshots/TC_GR4_09_clear_PASS.png"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:20:45"
+ },
+ "TC_GR4_11": {
+  "status": "BLOCKED",
+  "actual": "Không thực thi: cần CSDL không còn sinh viên nào, tức phải xóa 20 sinh viên seed khỏi CSDL QuanLySinhVien đang dùng chung. Vi phạm ràng buộc an toàn dữ liệu (Test Plan 6.9); không có CSDL kiểm thử riêng.",
+  "evidence": [],
+  "defect": null,
+  "executed_at": "2026-12-12 02:20:46"
+ },
+ "TC_GR5_06": {
+  "status": "PASS",
+  "actual": "Bấm 'Lưu' với form trống: trình duyệt hiện 'Vui lòng nhập mã sinh viên.', 'Vui lòng nhập họ tên.', 'Vui lòng nhập mật khẩu.' dưới từng ô, không gửi POST, URL vẫn /AdminSinhVien/Create.",
+  "evidence": [
+   "Evidence/Screenshots/TC_GR5_06_PASS.png"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:23:30"
+ },
+ "TC_GR5_01": {
+  "status": "PASS",
+  "actual": "Lưu thành công: về /AdminSinhVien, hộp xanh 'Đã thêm sinh viên 9900001 – Nguyễn Kiểm Thử.', dòng 9900001 hiện đủ CNTT/Nam/0987654321/kt9900001@test.local. CSDL: SinhVien đúng dữ liệu; TaiKhoan Username=9900001, VaiTro=SinhVien, StudentId=9900001, MatKhau dạng băm '10000.<salt>.<hash>' (không phải 'Test@123'). Ghi chú: lần bấm 'Lưu' đầu (ngay sau khi form vừa báo lỗi bắt buộc) không gửi form do Playwright fill() không phát keyup nên dòng lỗi cũ chỉ biến mất lúc click làm nút dịch chỗ; đã tái hiện có kiểm soát, gõ bàn phím như người dùng thì gửi ngay lần đầu (9900043) → hiện tượng của công cụ, không tính là lỗi.",
+  "evidence": [
+   "Evidence/Screenshots/TC_GR5_01_form_PASS.png",
+   "Evidence/Screenshots/TC_GR5_01_list_PASS.png",
+   "Evidence/Logs/TC_GR5_01_DB_Check.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:23:32"
+ },
+ "TC_GR5_02": {
+  "status": "PASS",
+  "actual": "POST Create 9900002 → 302, Location /AdminSinhVien; thông báo: ['Đã thêm sinh viên 9900002 – Trần Tối Thiểu.']; CSDL SinhVien: [['Trần Tối Thiểu', 'NULL', 'NULL', 'NULL', 'NULL', '14', 'NULL', 'NULL']]; TaiKhoan: [['9900002', 'SinhVien', '9900002', 'hashed']]",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR5_02_Create_Required_Only_Request.txt",
+   "Evidence/API_Responses/TC_GR5_02_Create_Required_Only_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:23:35"
+ },
+ "TC_GR5_03": {
+  "status": "PASS",
+  "actual": "POST đăng nhập 9900001 → 302, Location /DangKy, cookie QLSV.Auth: có; GET /DangKy → 200, tiêu đề 'Lớp học phần đang mở'",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR5_03_Login_New_Account_Request.txt",
+   "Evidence/API_Responses/TC_GR5_03_Login_New_Account_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:23:36"
+ },
+ "TC_GR5_04": {
+  "status": "PASS",
+  "actual": "POST Create 9900004 → 302, Location /AdminSinhVien; thông báo: ['Đã thêm sinh viên 9900004 – Nguyễn Biên Nguyễn Biên Nguyễn Biên Nguyễn Biên Nguyễn Biên Nguyễn Biên Nguyễn Biên Nguyễn Biên NguX.']; CSDL SinhVien: [['Nguyễn Biên Nguyễn Biên Nguyễn Biên Nguyễn Biên Nguyễn Biên Nguyễn Biên Nguyễn Biên Nguyễn Biên NguX', 'ABCDEFGHIJ', 'NULL', '091234567', 'NULL', '100', '10', 'NULL']]; TaiKhoan: [['9900004', 'SinhVien', '9900004', 'hashed']]",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR5_04_Create_Valid_Boundaries_Low_Request.txt",
+   "Evidence/API_Responses/TC_GR5_04_Create_Valid_Boundaries_Low_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:23:39"
+ },
+ "TC_GR5_05": {
+  "status": "PASS",
+  "actual": "POST Create 2147483647 → 302, Location /AdminSinhVien; thông báo: ['Đã thêm sinh viên 2147483647 – Biên Trên.']; CSDL SinhVien: [['Biên Trên', 'NULL', 'NULL', '091234567890123', 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@test.local', '9', 'NULL', '100']]; TaiKhoan: [['2147483647', 'SinhVien', '2147483647', 'hashed']]",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR5_05_Create_Valid_Boundaries_High_Request.txt",
+   "Evidence/API_Responses/TC_GR5_05_Create_Valid_Boundaries_High_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:23:41"
+ },
+ "TC_GR5_07": {
+  "status": "PASS",
+  "actual": "HTTP 200; lỗi theo trường: {'StudentId': 'Vui lòng nhập mã sinh viên.', 'TenSV': 'Vui lòng nhập họ tên.', 'MatKhau': 'Vui lòng nhập mật khẩu.'}; SinhVien trước/sau: 26/26",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR5_07_Create_Empty_Server_Request.txt",
+   "Evidence/API_Responses/TC_GR5_07_Create_Empty_Server_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:23:42"
+ },
+ "TC_GR5_08": {
+  "status": "PASS",
+  "actual": "HTTP 200; lỗi theo trường: {'StudentId': 'Mã sinh viên phải là số nguyên dương.'}; lỗi chung: []; số SinhVien trước/sau: 26/26",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR5_08_Create_Id_Zero_Request.txt",
+   "Evidence/API_Responses/TC_GR5_08_Create_Id_Zero_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:23:43"
+ },
+ "TC_GR5_09": {
+  "status": "PASS",
+  "actual": "HTTP 200; lỗi theo trường: {'StudentId': 'Mã sinh viên phải là số nguyên dương.'}; lỗi chung: []; số SinhVien trước/sau: 26/26",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR5_09_Create_Id_Negative_Request.txt",
+   "Evidence/API_Responses/TC_GR5_09_Create_Id_Negative_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:23:44"
+ },
+ "TC_GR5_10": {
+  "status": "PASS",
+  "actual": "HTTP 200; lỗi theo trường: {'StudentId': \"The value 'abc' is not valid for Mã sinh viên.\"}; lỗi chung: []; số SinhVien trước/sau: 26/26",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR5_10_Create_Id_NonNumeric_Request.txt",
+   "Evidence/API_Responses/TC_GR5_10_Create_Id_NonNumeric_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:23:45"
+ },
+ "TC_GR5_11": {
+  "status": "PASS",
+  "actual": "HTTP 200; lỗi theo trường: {'StudentId': \"The value '2147483648' is not valid for Mã sinh viên.\"}; lỗi chung: []; số SinhVien trước/sau: 26/26",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR5_11_Create_Id_Overflow_Request.txt",
+   "Evidence/API_Responses/TC_GR5_11_Create_Id_Overflow_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:23:46"
+ },
+ "TC_GR5_12": {
+  "status": "PASS",
+  "actual": "HTTP 200; lỗi theo trường: {'TenSV': 'Họ tên tối đa 100 ký tự.'}; lỗi chung: []; số SinhVien trước/sau: 26/26",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR5_12_Create_Name_101_Request.txt",
+   "Evidence/API_Responses/TC_GR5_12_Create_Name_101_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:23:46"
+ },
+ "TC_GR5_13": {
+  "status": "PASS",
+  "actual": "HTTP 200; lỗi theo trường: {'Khoa': 'Khoa tối đa 10 ký tự.'}; lỗi chung: []; số SinhVien trước/sau: 26/26",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR5_13_Create_Khoa_11_Request.txt",
+   "Evidence/API_Responses/TC_GR5_13_Create_Khoa_11_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:23:47"
+ },
+ "TC_GR5_14": {
+  "status": "PASS",
+  "actual": "HTTP 200; lỗi theo trường: {'SoDT': 'Số điện thoại chỉ gồm 9–15 chữ số.'}; lỗi chung: []; số SinhVien trước/sau: 26/26",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR5_14_Create_Phone_8_Request.txt",
+   "Evidence/API_Responses/TC_GR5_14_Create_Phone_8_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:23:47"
+ },
+ "TC_GR5_15": {
+  "status": "PASS",
+  "actual": "HTTP 200; lỗi theo trường: {'SoDT': 'Số điện thoại chỉ gồm 9–15 chữ số.'}; lỗi chung: []; số SinhVien trước/sau: 26/26",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR5_15_Create_Phone_16_Request.txt",
+   "Evidence/API_Responses/TC_GR5_15_Create_Phone_16_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:23:48"
+ },
+ "TC_GR5_16": {
+  "status": "PASS",
+  "actual": "HTTP 200; lỗi theo trường: {'SoDT': 'Số điện thoại chỉ gồm 9–15 chữ số.'}; lỗi chung: []; số SinhVien trước/sau: 26/26; HTTP 200; lỗi theo trường: {'SoDT': 'Số điện thoại chỉ gồm 9–15 chữ số.'}; lỗi chung: []; số SinhVien trước/sau: 26/26",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR5_16_Create_Phone_NonDigit_Request.txt",
+   "Evidence/API_Responses/TC_GR5_16_Create_Phone_NonDigit_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:23:49"
+ },
+ "TC_GR5_17": {
+  "status": "PASS",
+  "actual": "HTTP 200; lỗi theo trường: {'Email': 'Email không đúng định dạng.'}; lỗi chung: []; số SinhVien trước/sau: 26/26; HTTP 200; lỗi theo trường: {'Email': 'Email không đúng định dạng.'}; lỗi chung: []; số SinhVien trước/sau: 26/26",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR5_17_Create_Email_Invalid_Request.txt",
+   "Evidence/API_Responses/TC_GR5_17_Create_Email_Invalid_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:23:50"
+ },
+ "TC_GR5_18": {
+  "status": "PASS",
+  "actual": "HTTP 200; lỗi theo trường: {'Email': 'Email tối đa 100 ký tự.'}; lỗi chung: []; số SinhVien trước/sau: 26/26",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR5_18_Create_Email_101_Request.txt",
+   "Evidence/API_Responses/TC_GR5_18_Create_Email_101_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:23:51"
+ },
+ "TC_GR5_19": {
+  "status": "PASS",
+  "actual": "HTTP 200; lỗi theo trường: {'MatKhau': 'Mật khẩu tối thiểu 6 ký tự.'}; lỗi chung: []; số SinhVien trước/sau: 26/26",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR5_19_Create_Password_5_Request.txt",
+   "Evidence/API_Responses/TC_GR5_19_Create_Password_5_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:23:52"
+ },
+ "TC_GR5_20": {
+  "status": "PASS",
+  "actual": "HTTP 200; lỗi chung: ['Mã sinh viên đã tồn tại.']; lỗi theo trường: {}; họ tên 2210001 trong CSDL: 'Nguyễn Văn An'; SinhVien trước/sau 26/26",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR5_20_Create_Duplicate_Id_Request.txt",
+   "Evidence/API_Responses/TC_GR5_20_Create_Duplicate_Id_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:23:53"
+ },
+ "TC_GR5_21": {
+  "status": "PASS",
+  "actual": "tiền điều kiện: thêm TaiKhoan 9900050 (StudentId NULL) bằng SQL; HTTP 200, Location ''; lỗi chung: ['Tên đăng nhập 9900050 đã tồn tại.']; SinhVien 9900050 trong CSDL: False; đã xóa dữ liệu tiền điều kiện",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR5_21_Create_Duplicate_Username_Request.txt",
+   "Evidence/API_Responses/TC_GR5_21_Create_Duplicate_Username_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:23:54"
+ },
+ "TC_GR5_24": {
+  "status": "PASS",
+  "actual": "POST Create không token → HTTP 500, Location ''; 9900024 trong CSDL: False",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR5_24_Create_No_Token_Request.txt",
+   "Evidence/API_Responses/TC_GR5_24_Create_No_Token_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:23:54"
+ },
+ "TC_GR5_25": {
+  "status": "FAIL",
+  "actual": "Qua Burp: POST Create 9900025 với TenSV='<b>X</b><script>alert(1)</script>' → HTTP 500 Internal Server Error, trang lỗi ASP.NET 'A potentially dangerous Request.Form value was detected from the client (TenSV=...)' kèm stack trace (HttpRequestValidationException); không tạo SinhVien/TaiKhoan. Tái hiện trên giao diện với họ tên '<b>Nguyễn</b> An' (9900026): cùng trang 'Server Error in / Application' HTTP 500. Không có script nào thực thi (an toàn), nhưng hệ thống không thêm được và không trả thông báo validation tiếng Việt cạnh ô Họ tên như mọi lỗi nhập liệu khác.",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR5_25_Create_Html_Name_Request.txt",
+   "Evidence/API_Responses/TC_GR5_25_Create_Html_Name_Response.txt",
+   "Evidence/Screenshots/TC_GR5_25_UI_FAIL.png"
+  ],
+  "defect": "BUG_001",
+  "executed_at": "2026-12-12 02:24:46"
+ },
+ "TC_GR5_22": {
+  "status": "PASS",
+  "actual": "Nhập SĐT '123' rồi bấm Lưu: hiện 'Số điện thoại chỉ gồm 9–15 chữ số.' dưới ô SĐT (chặn ngay ở trình duyệt, không gửi POST); các ô giữ nguyên: Mã 9900022, Họ tên 'Giữ Dữ Liệu', Khoa 'KT', Giới tính 'Nữ', SĐT '123', Email 'giu@test.local'. CSDL không có 9900022.",
+  "evidence": [
+   "Evidence/Screenshots/TC_GR5_22_PASS.png"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:25:21"
+ },
+ "TC_GR5_23": {
+  "status": "PASS",
+  "actual": "Nhập Mã 9900023, Họ tên 'Hủy Thêm', bấm 'Hủy' → về /AdminSinhVien ('Danh sách sinh viên'); CSDL không có 9900023.",
+  "evidence": [
+   "Evidence/Screenshots/TC_GR5_23_PASS.png"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:25:22"
+ },
+ "TC_GR6_01": {
+  "status": "PASS",
+  "actual": "Bấm 'Sửa' dòng 9900001 → /AdminSinhVien/Edit/9900001 ('Sửa sinh viên'); ô Mã sinh viên hiển thị 9900001 có thuộc tính readonly (gõ thêm ký tự không đổi giá trị), mã gửi đi bằng input ẩn; Họ tên/Khoa/Giới tính/SĐT/Email đúng dữ liệu đã lưu; không có ô mật khẩu (0 input type=password).",
+  "evidence": [
+   "Evidence/Screenshots/TC_GR6_01_PASS.png"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:26:04"
+ },
+ "TC_GR6_02": {
+  "status": "PASS",
+  "actual": "Sửa và bấm Lưu → về /AdminSinhVien, hộp xanh 'Đã cập nhật sinh viên 9900001.'; bảng và CSDL: 'Nguyễn Kiểm Thử Sửa', KT, Nữ, 0911222333, sua9900001@test.local.",
+  "evidence": [
+   "Evidence/Screenshots/TC_GR6_02_PASS.png"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:26:05"
+ },
+ "TC_GR6_03": {
+  "status": "PASS",
+  "actual": "GET /AdminSinhVien/Edit/9999999 → 302, Location /AdminSinhVien; thông báo lỗi: ['Không tìm thấy sinh viên.']",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR6_03_Edit_Get_NotFound_Request.txt",
+   "Evidence/API_Responses/TC_GR6_03_Edit_Get_NotFound_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:26:06"
+ },
+ "TC_GR6_04": {
+  "status": "PASS",
+  "actual": "POST /AdminSinhVien/Edit/9999999 → 302, Location /AdminSinhVien; thông báo lỗi: ['Không tìm thấy sinh viên.']; 9999999 trong CSDL: False",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR6_04_Edit_Post_NotFound_Request.txt",
+   "Evidence/API_Responses/TC_GR6_04_Edit_Post_NotFound_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:27:01"
+ },
+ "TC_GR6_05": {
+  "status": "PASS",
+  "actual": "HTTP 200; lỗi theo trường: {'SoDT': 'Số điện thoại chỉ gồm 9–15 chữ số.'}; CSDL trước=['Đổi Mã Thử', 'NULL', 'NULL', 'NULL', 'NULL'] sau=['Đổi Mã Thử', 'NULL', 'NULL', 'NULL', 'NULL']",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR6_05_Edit_Phone_Invalid_Request.txt",
+   "Evidence/API_Responses/TC_GR6_05_Edit_Phone_Invalid_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:27:02"
+ },
+ "TC_GR6_06": {
+  "status": "PASS",
+  "actual": "HTTP 200; lỗi theo trường: {'TenSV': 'Vui lòng nhập họ tên.'}; CSDL trước=['Đổi Mã Thử', 'NULL', 'NULL', 'NULL', 'NULL'] sau=['Đổi Mã Thử', 'NULL', 'NULL', 'NULL', 'NULL']",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR6_06_Edit_Name_Empty_Request.txt",
+   "Evidence/API_Responses/TC_GR6_06_Edit_Name_Empty_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:27:03"
+ },
+ "TC_GR6_07": {
+  "status": "PASS",
+  "actual": "HTTP 200; lỗi theo trường: {'Email': 'Email không đúng định dạng.'}; CSDL trước=['Đổi Mã Thử', 'NULL', 'NULL', 'NULL', 'NULL'] sau=['Đổi Mã Thử', 'NULL', 'NULL', 'NULL', 'NULL']",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR6_07_Edit_Email_Invalid_Request.txt",
+   "Evidence/API_Responses/TC_GR6_07_Edit_Email_Invalid_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:27:03"
+ },
+ "TC_GR6_08": {
+  "status": "PASS",
+  "actual": "POST Edit/9900002 kèm StudentId=9900099 → 302, Location /AdminSinhVien, thông báo ['Đã cập nhật sinh viên 9900002.']; CSDL 9900002: ['Đổi Mã Thử', 'NULL', 'NULL', 'NULL', 'NULL']; 9900099 tồn tại: False; đã khôi phục họ tên 9900002 = 'Trần Tối Thiểu'",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR6_08_Edit_Tamper_StudentId_Request.txt",
+   "Evidence/API_Responses/TC_GR6_08_Edit_Tamper_StudentId_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:27:21"
+ },
+ "TC_GR6_09": {
+  "status": "PASS",
+  "actual": "POST Edit/9900004 → 302, thông báo ['Đã cập nhật sinh viên 9900004.']; CSDL Khoa/Gender/SoDT/Email: ['NULL', 'NULL', 'NULL', 'NULL']",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR6_09_Edit_Clear_Optional_Request.txt",
+   "Evidence/API_Responses/TC_GR6_09_Edit_Clear_Optional_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:27:05"
+ },
+ "TC_GR6_11": {
+  "status": "PASS",
+  "actual": "GET /AdminSinhVien/Edit/abc → HTTP 500, Location '', tiêu đề/lỗi: 'The parameters dictionary contains a null entry for parameter 'id' of non-nullable type 'System.Int32' for method 'System.Web.Mvc.ActionResult Edit(Int32)' in 'Student_Management_System.Controllers.AdminSinhVienController'. An optional parameter must be a reference type, a nullable type, or be declared as an optional parameter. Parameter name: parameters', có form sửa: False",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR6_11_Edit_Id_NonNumeric_Request.txt",
+   "Evidence/API_Responses/TC_GR6_11_Edit_Id_NonNumeric_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:26:12"
+ },
+ "TC_GR6_12": {
+  "status": "FAIL",
+  "actual": "POST /AdminSinhVien/Edit/9900001 chỉ gồm token + TenSV, Khoa, Gender, SoDT, Email (đúng bảng API B, không có StudentId) → HTTP 200, Location ''; tiêu đề 'Sửa sinh viên'; lỗi theo trường {}; lỗi chung []; mọi thông báo đỏ trên trang []; CSDL họ tên trước='Nguyễn Kiểm Thử Sửa' sau='Nguyễn Kiểm Thử Sửa'; form được trả lại mà không có thông báo lỗi nào. Khác kỳ vọng: không redirect về /AdminSinhVien; CSDL không được cập nhật. Xác nhận lại bằng Burp: response có input ẩn StudentId mang class input-validation-error (lỗi bắt buộc) nhưng thông báo không hiển thị; thêm StudentId vào body thì cập nhật thành công (302).",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR6_12_Edit_Per_API_Contract_Request.txt",
+   "Evidence/API_Responses/TC_GR6_12_Edit_Per_API_Contract_Response.txt",
+   "Evidence/API_Requests/BUG_002_Burp_Repeater_Request.txt",
+   "Evidence/API_Responses/BUG_002_Burp_Repeater_Response.txt"
+  ],
+  "defect": "BUG_002",
+  "executed_at": "2026-12-12 02:27:06"
+ },
+ "TC_GR6_10": {
+  "status": "PASS",
+  "actual": "Mở Sửa 9900002, đổi Họ tên thành 'Không Lưu', bấm 'Hủy' → về /AdminSinhVien; dòng 9900002 vẫn hiện 'Trần Tối Thiểu' (danh sách đọc từ CSDL), không có thông báo cập nhật.",
+  "evidence": [
+   "Evidence/Screenshots/TC_GR6_10_PASS.png"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:28:49"
+ },
+ "TC_GR7_01": {
+  "status": "PASS",
+  "actual": "Bấm 'Xóa' dòng 9900002 → trình duyệt hỏi đúng: 'Xóa sinh viên 9900002 – Trần Tối Thiểu? Tài khoản và các lớp đã đăng ký của sinh viên cũng bị xóa.'",
+  "evidence": [
+   "Evidence/Logs/Confirm_Dialogs.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:28:50"
+ },
+ "TC_GR7_02": {
+  "status": "PASS",
+  "actual": "Bấm 'Xóa' dòng 9900004, hộp xác nhận hiện, chọn Cancel → ở lại /AdminSinhVien?keyword=9900004, không gửi request xóa; 9900004 vẫn trong bảng và CSDL. (Thực hiện trên 9900004 thay cho 9900002 vì 9900002 đã bị xóa ở TC_GR7_03 do công cụ tự chấp nhận hộp thoại.)",
+  "evidence": [
+   "Evidence/Screenshots/TC_GR7_02_PASS.png",
+   "Evidence/Logs/Confirm_Dialogs.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:28:51"
+ },
+ "TC_GR7_03": {
+  "status": "PASS",
+  "actual": "Tiền điều kiện: 9900002 đã đăng ký lớp 105 (sĩ số 105 = 3). Hộp xác nhận được chấp nhận → về /AdminSinhVien, hộp xanh 'Đã xóa sinh viên 9900002.', không còn dòng 9900002. CSDL: SinhVien, TaiKhoan, DangKyHocPhan của 9900002 đều 0 dòng; sĩ số lớp 105 giảm 3 → 2.",
+  "evidence": [
+   "Evidence/Screenshots/TC_GR7_03_PASS.png",
+   "Evidence/Logs/Confirm_Dialogs.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:28:51"
+ },
+ "TC_GR7_04": {
+  "status": "PASS",
+  "actual": "POST đăng nhập 9900002 → HTTP 200; thông báo ['Tên đăng nhập hoặc mật khẩu không đúng.']; cookie: không",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR7_04_Login_Deleted_Account_Request.txt",
+   "Evidence/API_Responses/TC_GR7_04_Login_Deleted_Account_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:28:52"
+ },
+ "TC_GR7_05": {
+  "status": "PASS",
+  "actual": "9900002 trong CSDL trước khi gửi: False; POST Delete/9900002 → 302, Location /AdminSinhVien; thông báo lỗi ['Không tìm thấy sinh viên.']",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR7_05_Delete_Replay_Request.txt",
+   "Evidence/API_Responses/TC_GR7_05_Delete_Replay_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:28:53"
+ },
+ "TC_GR7_06": {
+  "status": "PASS",
+  "actual": "GET /AdminSinhVien/Delete/9900004 → HTTP 404; 9900004 còn trong CSDL: True",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR7_06_Delete_Via_GET_Request.txt",
+   "Evidence/API_Responses/TC_GR7_06_Delete_Via_GET_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:28:53"
+ },
+ "TC_GR7_07": {
+  "status": "PASS",
+  "actual": "POST Delete/9900004 không token → HTTP 500, Location ''; 9900004 còn: True",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR7_07_Delete_No_Token_Request.txt",
+   "Evidence/API_Responses/TC_GR7_07_Delete_No_Token_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:28:53"
+ },
+ "TC_GR9_01": {
+  "status": "PASS",
+  "actual": "Bấm 'Hồ sơ' → /HoSo, tiêu đề 'Hồ sơ sinh viên': Mã sinh viên 2210010, Họ tên Ngô Thị Lan, Khoa KT, Giới tính Nữ, SĐT 0912000010, Email 2210010@sv.truong.edu.vn (khớp CSDL seed); có nút 'Sửa'.",
+  "evidence": [
+   "Evidence/Screenshots/TC_GR9_01_PASS.png"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:33:39"
+ },
+ "TC_GR9_03": {
+  "status": "PASS",
+  "actual": "Bấm 'Sửa' → /HoSo/Edit: Mã SV, Họ tên, Khoa, Giới tính là ô readonly không có name (không gửi về server); chỉ SoDT, Email sửa được; có nút 'Lưu' và 'Hủy'.",
+  "evidence": [
+   "Evidence/Screenshots/TC_GR9_03_PASS.png"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:33:40"
+ },
+ "TC_GR9_04": {
+  "status": "PASS",
+  "actual": "Nhập SĐT 0988777666, Email lan.moi@test.local, bấm Lưu → về /HoSo, hộp xanh 'Cập nhật hồ sơ thành công.', hồ sơ hiện giá trị mới. CSDL 2210010: SoDT/Email đổi, TenSV 'Ngô Thị Lan', Khoa KT, Gender Nữ giữ nguyên.",
+  "evidence": [
+   "Evidence/Screenshots/TC_GR9_04_PASS.png"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:33:41"
+ },
+ "TC_GR9_14": {
+  "status": "PASS",
+  "actual": "Mở Sửa, đổi SĐT thành 0900000000, bấm 'Hủy' → về /HoSo không có thông báo; SĐT vẫn 0988777666 (trên trang và CSDL).",
+  "evidence": [
+   "Evidence/Screenshots/TC_GR9_14_PASS.png"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:33:42"
+ },
+ "TC_GR9_02": {
+  "status": "PASS",
+  "actual": "GET /HoSo (9900004) → 200; hồ sơ: {'Mã sinh viên': '9900004', 'Họ tên': 'Nguyễn Biên Nguyễn Biên Nguyễn Biên Nguyễn Biên Nguyễn Biên Nguyễn Biên Nguyễn Biên Nguyễn Biên NguX', 'Khoa': '—', 'Giới tính': '—', 'Số điện thoại': '—', 'Email': '—'}",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR9_02_Profile_Empty_Fields_Request.txt",
+   "Evidence/API_Responses/TC_GR9_02_Profile_Empty_Fields_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:34:02"
+ },
+ "TC_GR9_05": {
+  "status": "PASS",
+  "actual": "POST /HoSo/Edit SoDT='098877766' Email='lan.moi@test.local' → 302, Location /HoSo; thông báo ['Cập nhật hồ sơ thành công.']; CSDL SoDT/Email: ['098877766', 'lan.moi@test.local']",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR9_05_Profile_Phone_9_Request.txt",
+   "Evidence/API_Responses/TC_GR9_05_Profile_Phone_9_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:33:44"
+ },
+ "TC_GR9_06": {
+  "status": "PASS",
+  "actual": "POST /HoSo/Edit SoDT='098877766655544' Email='lan.moi@test.local' → 302, Location /HoSo; thông báo ['Cập nhật hồ sơ thành công.']; CSDL SoDT/Email: ['098877766655544', 'lan.moi@test.local']",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR9_06_Profile_Phone_15_Request.txt",
+   "Evidence/API_Responses/TC_GR9_06_Profile_Phone_15_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:33:44"
+ },
+ "TC_GR9_07": {
+  "status": "PASS",
+  "actual": "POST /HoSo/Edit SoDT='09887776' Email='lan.8so@test.local' → HTTP 200; lỗi {'SoDT': 'Số điện thoại chỉ gồm 9–15 chữ số.'}; ô SĐT='09887776', Email='lan.8so@test.local'; CSDL trước=['098877766655544', 'lan.moi@test.local'] sau=['098877766655544', 'lan.moi@test.local']",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR9_07_Profile_Phone_8_Request.txt",
+   "Evidence/API_Responses/TC_GR9_07_Profile_Phone_8_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:33:45"
+ },
+ "TC_GR9_08": {
+  "status": "PASS",
+  "actual": "POST /HoSo/Edit SoDT='0988777666555444' Email='lan.moi@test.local' → HTTP 200; lỗi {'SoDT': 'Số điện thoại chỉ gồm 9–15 chữ số.'}; ô SĐT='0988777666555444', Email='lan.moi@test.local'; CSDL trước=['098877766655544', 'lan.moi@test.local'] sau=['098877766655544', 'lan.moi@test.local']",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR9_08_Profile_Phone_16_Request.txt",
+   "Evidence/API_Responses/TC_GR9_08_Profile_Phone_16_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:33:46"
+ },
+ "TC_GR9_09": {
+  "status": "PASS",
+  "actual": "POST /HoSo/Edit SoDT='09887abcde' Email='lan.moi@test.local' → HTTP 200; lỗi {'SoDT': 'Số điện thoại chỉ gồm 9–15 chữ số.'}; ô SĐT='09887abcde', Email='lan.moi@test.local'; CSDL trước=['098877766655544', 'lan.moi@test.local'] sau=['098877766655544', 'lan.moi@test.local']",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR9_09_Profile_Phone_Letters_Request.txt",
+   "Evidence/API_Responses/TC_GR9_09_Profile_Phone_Letters_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:33:47"
+ },
+ "TC_GR9_10": {
+  "status": "PASS",
+  "actual": "POST /HoSo/Edit SoDT='0988777666' Email='lan@@test' → HTTP 200; lỗi {'Email': 'Email không đúng định dạng.'}; ô SĐT='0988777666', Email='lan@@test'; CSDL trước=['098877766655544', 'lan.moi@test.local'] sau=['098877766655544', 'lan.moi@test.local']",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR9_10_Profile_Email_Invalid_Request.txt",
+   "Evidence/API_Responses/TC_GR9_10_Profile_Email_Invalid_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:33:47"
+ },
+ "TC_GR9_11": {
+  "status": "PASS",
+  "actual": "POST /HoSo/Edit SoDT='0988777666' Email='bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb@test.local' → HTTP 200; lỗi {'Email': 'Email tối đa 100 ký tự.'}; ô SĐT='0988777666', Email='bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb@test.local'; CSDL trước=['098877766655544', 'lan.moi@test.local'] sau=['098877766655544', 'lan.moi@test.local']",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR9_11_Profile_Email_101_Request.txt",
+   "Evidence/API_Responses/TC_GR9_11_Profile_Email_101_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:33:48"
+ },
+ "TC_GR9_12": {
+  "status": "PASS",
+  "actual": "POST /HoSo/Edit kèm StudentId=2210011, TenSV, Khoa → 302, thông báo ['Cập nhật hồ sơ thành công.']; CSDL 2210010 trước=['098877766655544', 'lan.moi@test.local', 'Ngô Thị Lan', 'KT'] sau=['0911000111', 'gia@test.local', 'Ngô Thị Lan', 'KT']; 2210011 trước=['0912000011', '2210011@sv.truong.edu.vn', 'Dương Minh Long', 'KT'] sau=['0912000011', '2210011@sv.truong.edu.vn', 'Dương Minh Long', 'KT']",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR9_12_Profile_Tamper_Request.txt",
+   "Evidence/API_Responses/TC_GR9_12_Profile_Tamper_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:33:49"
+ },
+ "TC_GR9_13": {
+  "status": "PASS",
+  "actual": "POST /HoSo/Edit SoDT='' Email='' → 302, Location /HoSo; thông báo ['Cập nhật hồ sơ thành công.']; CSDL SoDT/Email: ['NULL', 'NULL']; hồ sơ sau khi lưu: SĐT '—', Email '—'",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR9_13_Profile_Clear_Request.txt",
+   "Evidence/API_Responses/TC_GR9_13_Profile_Clear_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:33:50"
+ },
+ "TC_GR9_15": {
+  "status": "PASS",
+  "actual": "tiền điều kiện: Admin tạo 9900003 → 302 /AdminSinhVien; 9900003 GET /HoSo trước khi bị xóa → 200 (tiêu đề 'Hồ sơ sinh viên'); Admin xóa 9900003 → 302; còn trong CSDL: False; 9900003 GET /HoSo sau khi bị xóa → 302, Location /Account/Login, Set-Cookie xóa QLSV.Auth: True; thông báo: ['Tài khoản không còn tồn tại.']",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR9_15_Profile_Deleted_While_Logged_In_Request.txt",
+   "Evidence/API_Responses/TC_GR9_15_Profile_Deleted_While_Logged_In_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:33:51"
+ },
+ "TC_GR10_01": {
+  "status": "PASS",
+  "actual": "2210001 mở /DangKy: tiêu đề 'Lớp học phần đang mở'; cột Mã lớp, Tên môn, Tín chỉ, Thời gian học, Giảng viên, Sĩ số, Thao tác; đủ 6 lớp 101–106; 101 và 102 nhãn 'Đã đăng ký' (khớp CSDL: 2210001 đăng ký 101, 102); 103–106 có nút 'Đăng ký'; sĩ số 2/40, 1/40, 1/35, 1/45, 2/50, 2/3 khớp số dòng DangKyHocPhan.",
+  "evidence": [
+   "Evidence/Screenshots/TC_GR10_01_PASS.png"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:34:43"
+ },
+ "TC_GR10_02": {
+  "status": "PASS",
+  "actual": "2210005 bấm 'Đăng ký' lớp 103 → về /DangKy, hộp xanh 'Đăng ký lớp Kiểm thử phần mềm thành công.'; dòng 103 chuyển từ nút 'Đăng ký', sĩ số 1/35 sang nhãn 'Đã đăng ký', sĩ số 2/35. CSDL có (2210005, 103), NgayDangKy 2026-12-12 02:34 (khớp thời điểm bấm).",
+  "evidence": [
+   "Evidence/Screenshots/TC_GR10_02_before_PASS.png",
+   "Evidence/Screenshots/TC_GR10_02_PASS.png"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:34:43"
+ },
+ "TC_GR10_03": {
+  "status": "PASS",
+  "actual": "POST Register classId=103 (lần 2) → 302, Location '/DangKy'; thông báo xanh [], đỏ ['Bạn đã đăng ký lớp này rồi.']; sĩ số 103 trước/sau 2/2; số dòng (2210005,103): 1",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR10_03_Register_Duplicate_Request.txt",
+   "Evidence/API_Responses/TC_GR10_03_Register_Duplicate_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:34:46"
+ },
+ "TC_GR10_04": {
+  "status": "PASS",
+  "actual": "POST Register classId=9999 → 302, Location '/DangKy'; thông báo xanh [], đỏ ['Không tìm thấy lớp học phần.']; DangKyHocPhan trước/sau 10/10",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR10_04_Register_NotFound_Request.txt",
+   "Evidence/API_Responses/TC_GR10_04_Register_NotFound_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:34:47"
+ },
+ "TC_GR10_05": {
+  "status": "PASS",
+  "actual": "POST Register classId=106 (sĩ số trước 2/3) → 302, Location '/DangKy'; thông báo xanh ['Đăng ký lớp Tiếng Anh chuyên ngành thành công.'], đỏ []; sĩ số 106 sau: 3/3",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR10_05_Register_Last_Seat_Request.txt",
+   "Evidence/API_Responses/TC_GR10_05_Register_Last_Seat_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:34:48"
+ },
+ "TC_GR10_06": {
+  "status": "PASS",
+  "actual": "2210006 mở /DangKy: dòng 106 'Tiếng Anh chuyên ngành' sĩ số 3/3, cột Thao tác là nhãn xám 'Đã đầy' (badge bg-secondary), không có nút 'Đăng ký' (0 button).",
+  "evidence": [
+   "Evidence/Screenshots/TC_GR10_06_PASS.png"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:35:06"
+ },
+ "TC_GR10_07": {
+  "status": "PASS",
+  "actual": "POST Register classId=106 (2210006, sĩ số 3/3) → 302, Location '/DangKy'; thông báo xanh [], đỏ ['Lớp Tiếng Anh chuyên ngành đã đầy.']; sĩ số 106 sau: 3/3",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR10_07_Register_Full_Class_Request.txt",
+   "Evidence/API_Responses/TC_GR10_07_Register_Full_Class_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:35:08"
+ },
+ "TC_GR10_08": {
+  "status": "PASS",
+  "actual": "POST Register classId=104&StudentId=2210010 (phiên 2210006) → 302, Location '/DangKy'; thông báo xanh ['Đăng ký lớp Lập trình Web thành công.'], đỏ []; CSDL: (2210006,104)=1, (2210010,104)=0",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR10_08_Register_Tamper_StudentId_Request.txt",
+   "Evidence/API_Responses/TC_GR10_08_Register_Tamper_StudentId_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:35:08"
+ },
+ "TC_GR10_09": {
+  "status": "PASS",
+  "actual": "POST Register không có classId → HTTP 500, Location '', thông báo xanh []; DangKyHocPhan trước/sau 12/12; POST Register classId=abc → HTTP 500, Location '', thông báo xanh []; DangKyHocPhan trước/sau 12/12",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR10_09_Register_Bad_ClassId_Request.txt",
+   "Evidence/API_Responses/TC_GR10_09_Register_Bad_ClassId_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:35:10"
+ },
+ "TC_GR10_10": {
+  "status": "PASS",
+  "actual": "POST Register classId=105 không token → HTTP 500, Location ''; (2210006,105)=0",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR10_10_Register_No_Token_Request.txt",
+   "Evidence/API_Responses/TC_GR10_10_Register_No_Token_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:35:10"
+ },
+ "TC_GR10_11": {
+  "status": "PASS",
+  "actual": "GET /DangKy/Register?classId=105 → HTTP 404; (2210006,105)=0",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR10_11_Register_Via_GET_Request.txt",
+   "Evidence/API_Responses/TC_GR10_11_Register_Via_GET_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:35:11"
+ },
+ "TC_GR10_12": {
+  "status": "PASS",
+  "actual": "chuẩn bị: 2210005 hủy 106 → 302; sĩ số 106 = 2/3; 8 request song song: 2210007: Lớp Tiếng Anh chuyên ngành đã đầy.; 2210011: Lớp Tiếng Anh chuyên ngành đã đầy.; 2210012: Đăng ký lớp Tiếng Anh chuyên ngành thành công.; 2210013: Lớp Tiếng Anh chuyên ngành đã đầy.; 2210016: Lớp Tiếng Anh chuyên ngành đã đầy.; 2210017: Lớp Tiếng Anh chuyên ngành đã đầy.; 2210018: Lớp Tiếng Anh chuyên ngành đã đầy.; 2210019: Lớp Tiếng Anh chuyên ngành đã đầy.; số thành công: 1; sĩ số 106 trong CSDL sau cùng: 3/3",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR10_12_Register_Concurrent_Last_Seat_Request.txt",
+   "Evidence/API_Responses/TC_GR10_12_Register_Concurrent_Last_Seat_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:35:14"
+ },
+ "TC_GR10_13": {
+  "status": "BLOCKED",
+  "actual": "Không thực thi: cần CSDL không có lớp học phần nào, tức phải xóa 6 lớp seed và toàn bộ đăng ký của CSDL QuanLySinhVien dùng chung (không có chức năng xóa lớp trên giao diện). Vi phạm ràng buộc an toàn dữ liệu (Test Plan 6.9).",
+  "evidence": [],
+  "defect": null,
+  "executed_at": "2026-12-12 02:35:32"
+ },
+ "TC_GR11_01": {
+  "status": "PASS",
+  "actual": "2210001 mở /DangKy/DaDangKy: tiêu đề 'Lớp đã đăng ký'; cột Mã lớp, Tên môn, Tín chỉ, Thời gian học, Giảng viên, Ngày đăng ký, nút 'Hủy đăng ký'; 2 dòng 101 (Lập trình C#, 3 TC) và 102 (Cơ sở dữ liệu, 3 TC), ngày '09/12/2026 19:15' (dd/MM/yyyy HH:mm); 'Tổng số tín chỉ: 6'.",
+  "evidence": [
+   "Evidence/Screenshots/TC_GR11_01_PASS.png"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:36:25"
+ },
+ "TC_GR11_02": {
+  "status": "PASS",
+  "actual": "2210020 mở /DangKy/DaDangKy: tiêu đề 'Lớp đã đăng ký', hộp thông tin 'Bạn chưa đăng ký lớp nào. Xem lớp đang mở', không có bảng; bấm 'Xem lớp đang mở' → /DangKy ('Lớp học phần đang mở').",
+  "evidence": [
+   "Evidence/Screenshots/TC_GR11_02_PASS.png"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:36:26"
+ },
+ "TC_GR11_03": {
+  "status": "PASS",
+  "actual": "Bấm 'Hủy đăng ký' lớp 102 → hộp xác nhận 'Hủy đăng ký lớp Cơ sở dữ liệu?'; chọn Cancel → ở lại trang, vẫn còn 101 và 102, không có thông báo.",
+  "evidence": [
+   "Evidence/Screenshots/TC_GR11_03_PASS.png",
+   "Evidence/Logs/Confirm_Dialogs.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:36:27"
+ },
+ "TC_GR11_04": {
+  "status": "PASS",
+  "actual": "Chọn OK → hộp xanh 'Đã hủy đăng ký lớp Cơ sở dữ liệu.'; bảng chỉ còn 101; 'Tổng số tín chỉ: 3'. CSDL: (2210001,102) 1 → 0, sĩ số lớp 102 giảm 1 → 0.",
+  "evidence": [
+   "Evidence/Screenshots/TC_GR11_04_PASS.png",
+   "Evidence/Logs/Confirm_Dialogs.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:36:28"
+ },
+ "TC_GR11_05": {
+  "status": "PASS",
+  "actual": "trước khi bấm: dòng lớp 102 ở /DangKy: [['102', 'Cơ sở dữ liệu', '3', 'Thứ 3, tiết 4-6', 'Trần Văn Minh', '0/40', 'Đăng ký']]; POST Register classId=102 → 302, Location '/DangKy'; thông báo xanh ['Đăng ký lớp Cơ sở dữ liệu thành công.'], đỏ []",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR11_05_Reregister_After_Cancel_Request.txt",
+   "Evidence/API_Responses/TC_GR11_05_Reregister_After_Cancel_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:36:56"
+ },
+ "TC_GR11_06": {
+  "status": "PASS",
+  "actual": "POST Cancel classId=105 → 302, Location '/DangKy/DaDangKy'; thông báo xanh [], đỏ ['Bạn chưa đăng ký lớp này.']; đăng ký lớp 105 trước=[['2210008'], ['2210009']] sau=[['2210008'], ['2210009']]",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR11_06_Cancel_Not_Registered_Request.txt",
+   "Evidence/API_Responses/TC_GR11_06_Cancel_Not_Registered_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:36:30"
+ },
+ "TC_GR11_07": {
+  "status": "PASS",
+  "actual": "POST Cancel classId=105&StudentId=2210008 (phiên 2210001) → 302, Location '/DangKy/DaDangKy'; thông báo xanh [], đỏ ['Bạn chưa đăng ký lớp này.']; (2210008,105) còn: 1",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR11_07_Cancel_Tamper_StudentId_Request.txt",
+   "Evidence/API_Responses/TC_GR11_07_Cancel_Tamper_StudentId_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:36:30"
+ },
+ "TC_GR11_08": {
+  "status": "PASS",
+  "actual": "Lần 1 POST Cancel classId=102 → 302, Location '/DangKy/DaDangKy'; thông báo xanh ['Đã hủy đăng ký lớp Cơ sở dữ liệu.'], đỏ []; Lần 2 POST Cancel classId=102 → 302, Location '/DangKy/DaDangKy'; thông báo xanh [], đỏ ['Bạn chưa đăng ký lớp này.']",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR11_08_Cancel_Twice_Request.txt",
+   "Evidence/API_Responses/TC_GR11_08_Cancel_Twice_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:36:31"
+ },
+ "TC_GR11_09": {
+  "status": "PASS",
+  "actual": "POST Cancel classId=9999 → 302, Location '/DangKy/DaDangKy'; thông báo xanh [], đỏ ['Bạn chưa đăng ký lớp này.']",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR11_09_Cancel_NotFound_Class_Request.txt",
+   "Evidence/API_Responses/TC_GR11_09_Cancel_NotFound_Class_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:36:31"
+ },
+ "TC_GR11_10": {
+  "status": "PASS",
+  "actual": "POST Cancel classId=101 không token → HTTP 500, Location ''; (2210001,101) còn: 1",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR11_10_Cancel_No_Token_Request.txt",
+   "Evidence/API_Responses/TC_GR11_10_Cancel_No_Token_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:36:31"
+ },
+ "TC_GR8_01": {
+  "status": "PASS",
+  "actual": "Tiêu đề 'Danh sách lớp học phần'; cột Mã lớp, Tên môn, Tín chỉ, Thời gian học, Giảng viên, Sĩ số và nút 'Xem sinh viên' mỗi dòng; lớp 101→106 tăng dần; sĩ số 2/40, 1/40, 2/35, 2/45, 2/50, 3/3 khớp đúng số dòng DangKyHocPhan trong CSDL tại thời điểm chạy.",
+  "evidence": [
+   "Evidence/Screenshots/TC_GR8_01_PASS.png"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:37:32"
+ },
+ "TC_GR8_08": {
+  "status": "PASS",
+  "actual": "Lớp 106 sĩ số '3/3' có class 'text-danger fw-bold', màu rgb(220,53,69) (đỏ); lớp chưa đầy (101) màu chữ thường rgb(33,37,41).",
+  "evidence": [
+   "Evidence/Screenshots/TC_GR8_08_PASS.png"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:37:33"
+ },
+ "TC_GR8_07": {
+  "status": "PASS",
+  "actual": "Bấm 'Xem sinh viên' lớp 106 → /AdminLopSinhVien/Index/106, tiêu đề 'Sinh viên lớp 106 – Tiếng Anh chuyên ngành', danh sách 2210012, 2210014, 2210015; bấm 'Quay lại danh sách lớp' → /AdminLopHocPhan.",
+  "evidence": [
+   "Evidence/Screenshots/TC_GR8_07_PASS.png"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:37:34"
+ },
+ "TC_GR8_02": {
+  "status": "PASS",
+  "actual": "tiền điều kiện: thêm lớp tạm 9901 (GiangVienId NULL, sĩ số 5) bằng SQL; GET /AdminLopHocPhan → 200; dòng 9901: [['9901', 'Lớp kiểm thử tạm', '1', 'Chủ nhật', 'Chưa phân công', '0/5', 'Xem sinh viên']]",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR8_02_Class_No_Lecturer_Request.txt",
+   "Evidence/API_Responses/TC_GR8_02_Class_No_Lecturer_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:37:35"
+ },
+ "TC_GR8_03": {
+  "status": "PASS",
+  "actual": "HTTP 200; tiêu đề 'Sinh viên lớp 101 – Lập trình C#'; có giảng viên 'Nguyễn Thị Hương': True; có sĩ số '2/40': True; mã SV trong bảng [2210001, 2210002] (CSDL [2210001, 2210002]); dòng đầu ['1', '2210001', 'Nguyễn Văn An', 'CNTT', '2210001@sv.truong.edu.vn', '09/12/2026 19:15']",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR8_03_Class_Students_101_Request.txt",
+   "Evidence/API_Responses/TC_GR8_03_Class_Students_101_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:37:35"
+ },
+ "TC_GR8_04": {
+  "status": "PASS",
+  "actual": "GET /AdminLopSinhVien/Index/9901 → 200; tiêu đề 'Sinh viên lớp 9901 – Lớp kiểm thử tạm'; có 'Lớp chưa có sinh viên đăng ký.': True; đã xóa lớp tạm 9901",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR8_04_Class_No_Students_Request.txt",
+   "Evidence/API_Responses/TC_GR8_04_Class_No_Students_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:37:36"
+ },
+ "TC_GR8_05": {
+  "status": "PASS",
+  "actual": "GET /AdminLopSinhVien/Index/9999 → 302, Location /AdminLopHocPhan; thông báo lỗi ['Không tìm thấy lớp học phần.']",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR8_05_Class_NotFound_Request.txt",
+   "Evidence/API_Responses/TC_GR8_05_Class_NotFound_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:37:36"
+ },
+ "TC_GR8_06": {
+  "status": "PASS",
+  "actual": "GET /AdminLopSinhVien/Index/abc → HTTP 500, Location '', tiêu đề 'The parameters dictionary contains a null entry for parameter 'id' of non-nullable type 'System.Int32' for method 'Syste', hiển thị dữ liệu lớp: False",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR8_06_Class_Id_NonNumeric_Request.txt",
+   "Evidence/API_Responses/TC_GR8_06_Class_Id_NonNumeric_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:37:36"
+ },
+ "TC_GR8_09": {
+  "status": "BLOCKED",
+  "actual": "Không thực thi: cần CSDL không có lớp học phần nào; phải xóa toàn bộ lớp và đăng ký seed của CSDL QuanLySinhVien dùng chung. Vi phạm ràng buộc an toàn dữ liệu (Test Plan 6.9).",
+  "evidence": [],
+  "defect": null,
+  "executed_at": "2026-12-12 02:37:37"
+ },
+ "TC_GR12_01": {
+  "status": "PASS",
+  "actual": "POST Create 9900030 → 302, Location /AdminSinhVien; thông báo: ['Đã thêm sinh viên 9900030 – Vòng Đời.']; CSDL SinhVien: [['Vòng Đời', 'NULL', 'NULL', 'NULL', 'NULL', '8', 'NULL', 'NULL']]; TaiKhoan: [['9900030', 'SinhVien', '9900030', 'hashed']]; 9900030 đăng nhập thành công; 9900030 POST Register classId=104 → 302, Location '/DangKy'; thông báo xanh ['Đăng ký lớp Lập trình Web thành công.'], đỏ []; Admin xem lớp 104: có 9900030: True; sĩ số hiển thị 3/45 (trước 2); Admin xóa 9900030 → 302, thông báo ['Đã xóa sinh viên 9900030.']; sau khi xóa, lớp 104: có 9900030: False; sĩ số 2/45; 9900030 đăng nhập lại → HTTP 200, thông báo ['Tên đăng nhập hoặc mật khẩu không đúng.']",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR12_01_E2E_Student_Lifecycle_Request.txt",
+   "Evidence/API_Responses/TC_GR12_01_E2E_Student_Lifecycle_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:37:46"
+ },
+ "TC_GR12_02": {
+  "status": "PASS",
+  "actual": "POST /HoSo/Edit SoDT='0977000111' Email='lan.e2e@test.local' → 302, Location /HoSo; thông báo ['Cập nhật hồ sơ thành công.']; CSDL SoDT/Email: ['0977000111', 'lan.e2e@test.local']; Admin tìm 2210010: [['2210010', 'Ngô Thị Lan', 'KT', 'Nữ', '0977000111', 'lan.e2e@test.local', 'Sửa Xóa']]",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR12_02_E2E_Profile_To_Admin_Request.txt",
+   "Evidence/API_Responses/TC_GR12_02_E2E_Profile_To_Admin_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:37:47"
+ },
+ "TC_GR12_03": {
+  "status": "PASS",
+  "actual": "Admin sửa họ tên 9900001 → 302, thông báo ['Đã cập nhật sinh viên 9900001.']; hồ sơ 9900001: Họ tên 'Kiểm Thử Đổi Tên'",
+  "evidence": [
+   "Evidence/API_Requests/TC_GR12_03_E2E_Admin_Rename_Request.txt",
+   "Evidence/API_Responses/TC_GR12_03_E2E_Admin_Rename_Response.txt"
+  ],
+  "defect": null,
+  "executed_at": "2026-12-12 02:37:47"
+ }
+}

@@ -1,0 +1,62 @@
+# Test Case: TC_GR1_08
+# Thời điểm: 2026-12-12 02:18:38
+# Gửi qua Burp Proxy 127.0.0.1:8080 tới http://localhost:39357
+# Cookie, anti-forgery token và mật khẩu thật đã che bằng [REDACTED].
+
+
+==================== Bước 1 (anon) ====================
+GET /HoSo HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (anon)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+
+
+
+==================== Bước 2 (anon) ====================
+GET /Account/Login?ReturnUrl=%2FHoSo HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (anon)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+
+
+
+==================== Bước 3 (anon) ====================
+GET /Account/Login HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (anon)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+Cookie: __RequestVerificationToken=[REDACTED]
+
+
+
+==================== Bước 4 (anon) ====================
+POST /Account/Login HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (anon)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+Cookie: __RequestVerificationToken=[REDACTED]
+Content-Length: 186
+Content-Type: application/x-www-form-urlencoded
+
+__RequestVerificationToken=[REDACTED]&Username=2210005&Password=[REDACTED]&ReturnUrl=%2FHoSo
+
+# Body đã giải mã URL để dễ đọc:
+# __RequestVerificationToken=[REDACTED]&Username=2210005&Password=[REDACTED]&ReturnUrl=/HoSo
+
+==================== Bước 5 (anon) ====================
+GET /HoSo HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (anon)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+Cookie: __RequestVerificationToken=[REDACTED]; QLSV.Auth=[REDACTED]
+

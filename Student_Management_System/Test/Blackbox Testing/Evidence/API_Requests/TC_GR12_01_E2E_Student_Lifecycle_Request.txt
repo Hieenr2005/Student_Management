@@ -1,0 +1,219 @@
+# Test Case: TC_GR12_01
+# Thời điểm: 2026-12-12 02:37:46
+# Gửi qua Burp Proxy 127.0.0.1:8080 tới http://localhost:39357
+# Cookie, anti-forgery token và mật khẩu thật đã che bằng [REDACTED].
+
+
+==================== Bước 1 (admin) ====================
+GET /Account/Login HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (admin)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+
+
+
+==================== Bước 2 (admin) ====================
+POST /Account/Login HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (admin)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+Cookie: __RequestVerificationToken=[REDACTED]
+Content-Length: 168
+Content-Type: application/x-www-form-urlencoded
+
+__RequestVerificationToken=[REDACTED]&Username=admin&Password=[REDACTED]
+
+# Body đã giải mã URL để dễ đọc:
+# __RequestVerificationToken=[REDACTED]&Username=admin&Password=[REDACTED]
+
+==================== Bước 3 (admin) ====================
+GET /AdminSinhVien/Create HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (admin)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+Cookie: __RequestVerificationToken=[REDACTED]; QLSV.Auth=[REDACTED]
+
+
+
+==================== Bước 4 (admin) ====================
+POST /AdminSinhVien/Create HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (admin)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+Cookie: __RequestVerificationToken=[REDACTED]; QLSV.Auth=[REDACTED]
+Content-Length: 275
+Content-Type: application/x-www-form-urlencoded
+
+__RequestVerificationToken=[REDACTED]&StudentId=9900030&TenSV=V%C3%B2ng+%C4%90%E1%BB%9Di&Khoa=&Gender=&SoDT=&Email=&MatKhau=Test%40123
+
+# Body đã giải mã URL để dễ đọc:
+# __RequestVerificationToken=[REDACTED]&StudentId=9900030&TenSV=Vòng Đời&Khoa=&Gender=&SoDT=&Email=&MatKhau=Test@123
+
+==================== Bước 5 (admin) ====================
+GET /AdminSinhVien HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (admin)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+Cookie: __RequestVerificationToken=[REDACTED]; QLSV.Auth=[REDACTED]; ASP.NET_SessionId=[REDACTED]
+
+
+
+==================== Bước 6 (sv9900030) ====================
+GET /Account/Login HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (sv9900030)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+
+
+
+==================== Bước 7 (sv9900030) ====================
+POST /Account/Login HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (sv9900030)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+Cookie: __RequestVerificationToken=[REDACTED]
+Content-Length: 172
+Content-Type: application/x-www-form-urlencoded
+
+__RequestVerificationToken=[REDACTED]&Username=9900030&Password=Test%40123
+
+# Body đã giải mã URL để dễ đọc:
+# __RequestVerificationToken=[REDACTED]&Username=9900030&Password=Test@123
+
+==================== Bước 8 (sv9900030) ====================
+GET /DangKy HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (sv9900030)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+Cookie: __RequestVerificationToken=[REDACTED]; QLSV.Auth=[REDACTED]
+
+
+
+==================== Bước 9 (sv9900030) ====================
+POST /DangKy/Register HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (sv9900030)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+Cookie: __RequestVerificationToken=[REDACTED]; QLSV.Auth=[REDACTED]
+Content-Length: 190
+Content-Type: application/x-www-form-urlencoded
+
+__RequestVerificationToken=[REDACTED]&classId=104
+
+# Body đã giải mã URL để dễ đọc:
+# __RequestVerificationToken=[REDACTED]&classId=104
+
+==================== Bước 10 (sv9900030) ====================
+GET /DangKy HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (sv9900030)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+Cookie: __RequestVerificationToken=[REDACTED]; QLSV.Auth=[REDACTED]; ASP.NET_SessionId=[REDACTED]
+
+
+
+==================== Bước 11 (admin) ====================
+GET /AdminLopSinhVien/Index/104 HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (admin)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+Cookie: __RequestVerificationToken=[REDACTED]; QLSV.Auth=[REDACTED]; ASP.NET_SessionId=[REDACTED]
+
+
+
+==================== Bước 12 (admin) ====================
+GET /AdminSinhVien HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (admin)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+Cookie: __RequestVerificationToken=[REDACTED]; QLSV.Auth=[REDACTED]; ASP.NET_SessionId=[REDACTED]
+
+
+
+==================== Bước 13 (admin) ====================
+POST /AdminSinhVien/Delete/9900030 HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (admin)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+Cookie: __RequestVerificationToken=[REDACTED]; QLSV.Auth=[REDACTED]; ASP.NET_SessionId=[REDACTED]
+Content-Length: 178
+Content-Type: application/x-www-form-urlencoded
+
+__RequestVerificationToken=[REDACTED]
+
+# Body đã giải mã URL để dễ đọc:
+# __RequestVerificationToken=[REDACTED]
+
+==================== Bước 14 (admin) ====================
+GET /AdminSinhVien HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (admin)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+Cookie: __RequestVerificationToken=[REDACTED]; QLSV.Auth=[REDACTED]; ASP.NET_SessionId=[REDACTED]
+
+
+
+==================== Bước 15 (admin) ====================
+GET /AdminLopSinhVien/Index/104 HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (admin)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+Cookie: __RequestVerificationToken=[REDACTED]; QLSV.Auth=[REDACTED]; ASP.NET_SessionId=[REDACTED]
+
+
+
+==================== Bước 16 (sv9900030-relogin) ====================
+GET /Account/Login HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (sv9900030-relogin)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+
+
+
+==================== Bước 17 (sv9900030-relogin) ====================
+POST /Account/Login HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (sv9900030-relogin)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+Cookie: __RequestVerificationToken=[REDACTED]
+Content-Length: 172
+Content-Type: application/x-www-form-urlencoded
+
+__RequestVerificationToken=[REDACTED]&Username=9900030&Password=Test%40123
+
+# Body đã giải mã URL để dễ đọc:
+# __RequestVerificationToken=[REDACTED]&Username=9900030&Password=Test@123

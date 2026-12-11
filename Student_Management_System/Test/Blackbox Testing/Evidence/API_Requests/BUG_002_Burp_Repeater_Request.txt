@@ -1,0 +1,11 @@
+# BUG_002 / TC_GR6_12 – xác nhận lại bằng Burp (send_http1_request, cũng đã mở tab Repeater "BUG_002 TC_GR6_12 Edit thiếu StudentId")
+# Thời điểm: 2026-12-12 02:38 (giờ máy). Cookie và token đã che bằng [REDACTED].
+POST /AdminSinhVien/Edit/9900001 HTTP/1.1
+Host: localhost:39357
+Cookie: __RequestVerificationToken=[REDACTED]; QLSV.Auth=[REDACTED]
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 307
+Connection: close
+
+__RequestVerificationToken=[REDACTED]&TenSV=Ki%E1%BB%83m+Th%E1%BB%AD+%C4%90%E1%BB%95i+T%C3%AAn&Khoa=KT&Gender=N%E1%BB%AF&SoDT=0911222333&Email=sua9900001%40test.local
+# (Body đúng danh sách input của docs/04-api/B.md: id trên route + TenSV, Khoa, Gender, SoDT, Email; không có StudentId)
