@@ -1,0 +1,18 @@
+# Test Case: TC_GR3_01
+# Thời điểm: 2026-12-12 02:18:45
+# Gửi qua Burp Proxy 127.0.0.1:8080 tới http://localhost:39357
+# Cookie, anti-forgery token và mật khẩu thật đã che bằng [REDACTED].
+
+
+==================== Bước 1 (anon) ====================
+HTTP/1.1 302 Found
+Cache-Control: private
+Location: http://localhost:39357/Account/Login?ReturnUrl=%2FAdminSinhVien
+Server: Microsoft-IIS/10.0
+X-AspNetMvc-Version: 5.2
+X-AspNet-Version: 4.0.30319
+X-SourceFiles: =?UTF-8?B?RDpcSVRfUHJvamVjdFxTb2Z0d2FyZV9UZXN0aW5nXFN0dWRlbnRfTWFuYWdlbWVudF9TeXN0ZW1cU3R1ZGVudF9NYW5hZ2VtZW50X1N5c3RlbVxBZG1pblNpbmhWaWVu?=
+X-Powered-By: ASP.NET
+Date: Fri, 11 Dec 2026 19:18:45 GMT
+Content-Length: 0
+

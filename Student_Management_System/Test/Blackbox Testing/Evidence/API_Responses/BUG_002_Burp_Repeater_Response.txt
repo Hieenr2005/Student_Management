@@ -1,0 +1,23 @@
+# BUG_002 / TC_GR6_12 – response nhận được qua Burp (trích các dòng liên quan, phần còn lại là layout trang Sửa sinh viên)
+HTTP/1.1 200 OK
+Cache-Control: private, s-maxage=0
+Content-Type: text/html; charset=utf-8
+Server: Microsoft-IIS/10.0
+X-AspNetMvc-Version: 5.2
+Content-Length: 5343
+
+<title>Sửa sinh viên - Quản lý Sinh viên</title>
+...
+<form action="/AdminSinhVien/Edit/9900001" method="post"><input name="__RequestVerificationToken" type="hidden" value="[REDACTED]" />
+<div class="validation-summary-errors text-danger"><ul><li style="display:none"></li>
+</ul></div>
+<input class="input-validation-error" data-val="true" ... data-val-required="Vui lòng nhập mã sinh viên." id="StudentId" name="StudentId" type="hidden" value="9900001" />
+...
+<input class="form-control" ... id="TenSV" name="TenSV" type="text" value="Kiểm Thử Đổi Tên" />
+<span class="field-validation-valid text-danger" data-valmsg-for="TenSV" data-valmsg-replace="true"></span>
+...
+
+# Nhận xét: không redirect (PRG), không có TempData; trường ẩn StudentId bị đánh dấu input-validation-error (lỗi "bắt buộc")
+# nhưng thông báo không hiển thị ở đâu (ValidationSummary chỉ có một <li> rỗng bị ẩn). Người gọi API không biết vì sao thất bại.
+# Đối chứng: các request cùng endpoint có kèm StudentId (TC_GR6_08, TC_GR6_09, TC_GR12_03 – xem file bằng chứng tương ứng) đều trả 302 /AdminSinhVien và "Đã cập nhật sinh viên <mã>."
+# Tab Repeater "BUG_002 đối chứng: có StudentId" đã được tạo sẵn để người kiểm thử tự gửi so sánh (phiên cookie trong tab hết hạn sau 8 giờ).

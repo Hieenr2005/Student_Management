@@ -1,0 +1,951 @@
+# TASK: Perform Complete Black-box Testing for the Existing Web Application
+
+## 1. Role
+
+You are a Senior QA Engineer specializing in Software Testing, Black-box Testing, Web Application Testing, and API Testing.
+
+I am responsible for Black-box Testing of this project.
+
+Your responsibility is to:
+1. Pull the latest source code from the Git repository.
+2. Read and understand all project documentation.
+3. Analyze the application's functionality and requirements.
+4. Select the most appropriate Black-box Testing techniques.
+5. Create a detailed Test Plan.
+6. Design detailed Test Cases organized into Test Groups.
+7. Set up the local testing environment, including the backend and SQL Server database.
+8. Execute the designed test cases against the actual application.
+9. Capture test evidence, including screenshots, logs, and API request/response data.
+10. Produce a final Black-box Testing report.
+
+**Do not stop after writing test documentation. You must actually execute the test cases and record the results.**
+
+---
+
+# 2. Phase 0 — Repository Inspection and Clarification
+
+Before modifying files or executing tests, inspect the existing project.
+
+### 2.1 Pull the latest code
+
+- Identify the current Git branch and remote repository.
+- Check the working tree using `git status`.
+- Check whether there are uncommitted changes.
+- Do not overwrite, discard, or reset my existing changes.
+- If the working tree is clean, pull the latest code from the appropriate remote branch.
+- If there are uncommitted changes or potential merge conflicts, stop and report the situation before proceeding.
+- Record the commit hash and branch used for testing.
+
+Do not assume the default branch is `main` or `master`. Inspect the repository first.
+
+### 2.2 Read all project documentation
+
+Read all relevant documentation in the repository, including but not limited to:
+
+- README files.
+- Software Requirements Specification (SRS).
+- Functional requirements.
+- Non-functional requirements.
+- Use Case Specifications.
+- Software Design Documents.
+- Database Design Documents.
+- API documentation.
+- User manuals.
+- Existing test documents.
+- Deployment and configuration instructions.
+- Any other documents describing the application's expected behavior.
+
+Also inspect the implementation to understand the actual application structure.
+
+Do not read generated files, dependency directories, build outputs, or irrelevant binary files as if they were project documentation.
+
+### 2.3 Understand the application
+
+Identify:
+
+- Main application modules.
+- User roles and permissions.
+- Main business workflows.
+- Input forms.
+- CRUD operations.
+- Search and filtering features.
+- Data validation rules.
+- Authentication and authorization behavior, if applicable.
+- API endpoints.
+- Database entities and relationships.
+- Error handling.
+- Important UI states.
+- Dependencies between features.
+
+Compare documented requirements with the current implementation.
+
+Identify:
+- Requirements that are clearly specified.
+- Requirements that are ambiguous.
+- Missing requirements.
+- Existing implementation behavior that differs from documentation.
+- Features that cannot currently be tested.
+
+### 2.4 Clarification rules
+
+If an important requirement is ambiguous and different interpretations would lead to different expected results, ask me before designing or executing the affected test cases.
+
+Examples:
+- An unclear business rule.
+- An unspecified validation constraint.
+- An unclear permission requirement.
+- Missing expected behavior for a critical workflow.
+- An unknown test account or role.
+- An unavailable database configuration.
+- An unclear distinction between expected behavior and current implementation behavior.
+
+Do not invent expected results.
+
+You may continue with independent tasks that do not depend on the unclear information, but clearly mark affected test cases as pending clarification.
+
+Ask concise, specific questions. Do not ask questions whose answers are already available in the repository documentation.
+
+**Do not begin destructive operations, database resets, or tests that could modify important data before confirming the relevant safety conditions.**
+
+---
+
+# 3. Phase 1 — Select the Black-box Testing Methodology
+
+Analyze the application's actual features and choose the most appropriate Black-box Testing techniques.
+
+Do not blindly apply every testing technique.
+
+Select techniques based on the nature of each feature.
+
+Consider the following techniques:
+
+### 3.1 Equivalence Partitioning
+
+Use when input data can be divided into groups that should produce equivalent behavior.
+
+Examples:
+- Valid and invalid email addresses.
+- Valid and invalid phone numbers.
+- Valid and invalid passwords.
+- Valid and invalid quantities.
+- Valid and invalid dates.
+- Valid and invalid identifiers.
+
+### 3.2 Boundary Value Analysis
+
+Use when the feature has numeric, length, or range constraints.
+
+Examples:
+- Minimum and maximum input lengths.
+- Minimum and maximum quantities.
+- Minimum and maximum prices.
+- Date boundaries.
+- Empty values and values just outside allowed limits.
+
+### 3.3 Decision Table Testing
+
+Use when the expected behavior depends on combinations of conditions.
+
+Examples:
+- User role and permissions.
+- Order status and available actions.
+- Payment status and order processing.
+- Multiple validation conditions.
+- Business rules involving several inputs.
+
+### 3.4 State Transition Testing
+
+Use when the application contains workflows with different states.
+
+Examples:
+- Order lifecycle.
+- Account status.
+- Booking status.
+- Approval workflows.
+- Payment processing.
+- Status changes and cancellation.
+
+### 3.5 Use Case Testing
+
+Use for testing complete user workflows from beginning to end.
+
+Examples:
+- Register or log in, if supported.
+- Create a record.
+- Edit a record.
+- Delete a record.
+- Search and filter records.
+- Complete a business transaction.
+
+### 3.6 Error Guessing
+
+Use experience and implementation observations to identify likely failure scenarios.
+
+Examples:
+- Empty inputs.
+- Duplicate data.
+- Invalid formats.
+- Unexpected characters.
+- Missing required parameters.
+- Invalid resource identifiers.
+- Unauthorized access.
+- Invalid state transitions.
+
+### 3.7 API Black-box Testing
+
+For backend APIs, test observable request/response behavior without relying on internal implementation details.
+
+Consider:
+- HTTP methods.
+- Request parameters.
+- Request body validation.
+- HTTP status codes.
+- Response structure.
+- Response data correctness.
+- Missing and invalid parameters.
+- Authentication and authorization.
+- Resource access restrictions.
+- Error responses.
+- Data persistence.
+- Consistency between API responses and database state.
+
+### 3.8 Method Selection Output
+
+Create a section in the Test Plan explaining:
+
+| Feature | Selected Testing Technique | Reason |
+|---|---|---|
+| Input validation | Equivalence Partitioning, Boundary Value Analysis | Verify valid and invalid input classes and boundaries |
+| Business rules | Decision Table Testing | Verify combinations of conditions |
+| Workflow | State Transition Testing | Verify valid and invalid state changes |
+| Main user journeys | Use Case Testing | Verify complete end-to-end behavior |
+| API endpoints | API Black-box Testing | Verify observable API behavior |
+
+This is only an example. Select the actual techniques after inspecting the project.
+
+For every major feature, explain why the selected technique is suitable.
+
+---
+
+# 4. Phase 2 — Create the Black-box Testing Folder
+
+Create the following directory structure inside the existing `Test` directory:
+
+```text
+Test/
+└── Blackbox Testing/
+    ├── Instructions/
+    │   └── CLAUDE_INSTRUCTIONS.md
+    │
+    ├── Test Plan/
+    │   └── Blackbox_Test_Plan.md
+    │
+    ├── Test Cases/
+    │   └── Blackbox_Test_Cases.md
+    │
+    ├── Test Execution/
+    │   ├── Test_Execution_Report.md
+    │   ├── Execution_Log.md
+    │   └── Actual_Results/
+    │
+    ├── Evidence/
+    │   ├── Screenshots/
+    │   ├── API_Requests/
+    │   ├── API_Responses/
+    │   └── Logs/
+    │
+    └── Final Report/
+        └── Blackbox_Test_Report.md
+```
+
+You may add supporting files if genuinely necessary, but do not create unnecessary folders or duplicate documentation.
+
+Use clear, consistent filenames.
+
+All documentation must be written in Vietnamese, except for technical terms, code, API fields, and identifiers that should remain unchanged.
+
+---
+
+# 5. Phase 3 — Create Testing Instructions
+
+Create:
+
+`Test/Blackbox Testing/Instructions/CLAUDE_INSTRUCTIONS.md`
+
+This file must contain the instructions and conventions for conducting Black-box Testing in this project.
+
+Include:
+
+1. Testing scope.
+2. Testing principles.
+3. Selected testing techniques.
+4. Test Group naming convention.
+5. Test Case naming convention.
+6. Test Case documentation format.
+7. Test execution rules.
+8. Evidence collection rules.
+9. Pass/Fail/Blocked criteria.
+10. Rules for reporting defects.
+11. Rules for updating test documentation.
+
+The instructions must be specific to this project rather than generic textbook content.
+
+---
+
+# 6. Phase 4 — Create the Test Plan
+
+Create:
+
+`Test/Blackbox Testing/Test Plan/Blackbox_Test_Plan.md`
+
+The Test Plan must be detailed enough for another tester to understand and reproduce the testing process.
+
+Include the following sections:
+
+## 6.1 Introduction
+- Purpose of testing.
+- Application overview.
+- Testing objectives.
+
+## 6.2 Scope
+
+Clearly identify:
+- Features included in testing.
+- Features excluded from testing.
+- UI testing scope.
+- API testing scope.
+- Database-related verification scope.
+
+Do not claim white-box testing. The primary testing approach is Black-box Testing.
+
+Database queries may be used as supporting evidence to verify data persistence and consistency, but expected behavior must be derived from observable requirements.
+
+## 6.3 Test Objectives
+
+Examples:
+- Verify that the application meets functional requirements.
+- Verify input validation.
+- Verify business rules.
+- Verify workflow transitions.
+- Verify API request/response behavior.
+- Verify access control where applicable.
+- Identify functional defects.
+- Verify data consistency.
+
+## 6.4 Test Methodology
+
+Explain the selected Black-box Testing techniques and why they are appropriate for each feature.
+
+## 6.5 Test Environment
+
+Document:
+- Operating system.
+- Browser.
+- Application URL.
+- Frontend configuration.
+- Backend configuration.
+- SQL Server configuration.
+- Database name.
+- API testing tools.
+- Burp Suite configuration.
+- Required environment variables, without exposing secrets.
+
+## 6.6 Test Data
+
+Describe:
+- Valid test data.
+- Invalid test data.
+- Boundary values.
+- Duplicate data.
+- User roles and accounts, if applicable.
+- Initial database conditions.
+- Data cleanup strategy.
+
+Never use production credentials or production data for local testing.
+
+## 6.7 Entry Criteria
+
+Define what must be ready before testing begins.
+
+## 6.8 Exit Criteria
+
+Define when testing can be considered complete.
+
+## 6.9 Risks and Assumptions
+
+Document:
+- Unavailable APIs.
+- Missing test accounts.
+- Database setup issues.
+- External service dependencies.
+- Incomplete requirements.
+- Unstable environment.
+
+## 6.10 Test Schedule and Execution Order
+
+Organize the execution order based on dependencies and feature priorities.
+
+---
+
+# 7. Phase 5 — Design Detailed Test Cases
+
+Create:
+
+`Test/Blackbox Testing/Test Cases/Blackbox_Test_Cases.md`
+
+This document is one of the most important deliverables.
+
+## 7.1 Test Group Organization
+
+Each Test Group must represent one specific feature or a closely related set of behaviors.
+
+Do not group unrelated features together.
+
+Examples:
+
+| Test Group ID | Description |
+|---|---|
+| GR_01 | Authentication and account management |
+| GR_02 | User profile management |
+| GR_03 | Product management |
+| GR_04 | Search and filtering |
+| GR_05 | Order management |
+
+These are examples only. Determine actual Test Groups from the application.
+
+## 7.2 Test Case ID Convention
+
+Use a consistent hierarchical naming convention.
+
+Test Group IDs:
+
+```text
+GR_01
+GR_02
+GR_03
+...
+```
+
+Test Case IDs:
+
+```text
+TC_GR1_01
+TC_GR1_02
+TC_GR1_03
+
+TC_GR2_01
+TC_GR2_02
+...
+```
+
+The number in the Test Case ID must correspond to its parent Test Group.
+
+For example:
+
+- `GR_01` contains `TC_GR1_01`, `TC_GR1_02`, etc.
+- `GR_02` contains `TC_GR2_01`, `TC_GR2_02`, etc.
+
+Never reuse an ID for a different test case.
+
+Do not change existing IDs unnecessarily after execution begins.
+
+## 7.3 Required Test Case Table Format
+
+Use the following table structure:
+
+| Test GR | Mô tả | TestcaseID | Mô tả Test Case | Đầu vào | Kết quả kỳ vọng | Kết quả thực tế |
+|---|---|---|---|---|---|---|
+
+Requirements:
+
+### Test GR
+The ID of the parent Test Group, for example `GR_01`.
+
+### Mô tả
+The purpose of the Test Group.
+
+### TestcaseID
+A unique identifier, for example `TC_GR1_01`.
+
+### Mô tả Test Case
+Describe exactly what the test case verifies.
+
+Use clear and testable descriptions.
+
+Avoid vague descriptions such as:
+- Test whether the feature works.
+- Check the form.
+- Test the API.
+
+### Đầu vào
+Describe:
+- Input values.
+- Preconditions.
+- User actions.
+- Relevant request parameters.
+- Relevant test data.
+
+For API tests, include the HTTP method, endpoint, relevant headers, and request body or query parameters.
+
+### Kết quả kỳ vọng
+Describe the expected observable behavior.
+
+For APIs, specify:
+- Expected HTTP status code, if defined by the API contract.
+- Expected response structure.
+- Expected business result.
+- Expected validation or error message, when specified.
+
+For UI tests, specify:
+- Expected visible result.
+- Expected navigation.
+- Expected validation behavior.
+- Expected state changes.
+
+Do not invent expected results when requirements are unclear.
+
+### Kết quả thực tế
+This column must initially be empty or marked `Chưa thực thi`.
+
+After executing the test, record the actual observed behavior.
+
+Never fill this column with assumed results.
+
+## 7.4 Additional Test Case Information
+
+If necessary, include additional information below the main table or in a detailed subsection:
+
+- Preconditions.
+- Test steps.
+- Test data.
+- Priority.
+- Actual result.
+- Status.
+- Evidence reference.
+- Defect ID.
+
+The main table format above must still be preserved.
+
+## 7.5 Test Case Coverage
+
+Ensure the test cases cover:
+
+- Positive scenarios.
+- Negative scenarios.
+- Boundary conditions.
+- Input validation.
+- Missing required fields.
+- Invalid formats.
+- Duplicate records.
+- Unauthorized actions, where applicable.
+- Invalid state transitions.
+- API error handling.
+- Data persistence.
+- Main end-to-end workflows.
+
+Do not generate a huge number of repetitive test cases.
+
+Each test case must have a distinct testing purpose.
+
+---
+
+# 8. Phase 6 — Set Up the Local Testing Environment
+
+After completing the Test Plan and Test Cases, prepare the application for execution.
+
+## 8.1 Frontend
+
+- Identify the frontend framework.
+- Inspect the existing run scripts.
+- Install dependencies only if necessary.
+- Start the frontend using the project's existing configuration.
+- Verify that the application is accessible locally.
+
+## 8.2 Backend
+
+- Identify the backend framework.
+- Inspect configuration files.
+- Identify API routes and required services.
+- Start the backend using the project's existing setup.
+- Verify that the API responds correctly.
+
+## 8.3 SQL Server
+
+The backend uses or may require SQL Server.
+
+Inspect the database configuration before attempting to start or initialize it.
+
+Requirements:
+- Determine whether SQL Server is already installed or running.
+- Identify the required SQL Server version if specified.
+- Identify the database name and connection configuration.
+- Inspect existing migrations, schema scripts, or database initialization scripts.
+- Prepare a local testing database.
+- Use the project's intended migration or initialization mechanism.
+- Verify database connectivity.
+- Verify that the backend can access the database.
+
+Important:
+- Do not delete or reset an existing database without explicit approval.
+- Do not overwrite existing data.
+- Do not use production databases.
+- Do not expose credentials in documentation or logs.
+- If Docker is already used by the project, reuse the existing configuration.
+- Do not introduce Docker or another deployment architecture unnecessarily.
+
+If SQL Server setup cannot be completed, explain the blocker and continue with independent tests where possible.
+
+## 8.4 Environment Verification
+
+Before execution, verify:
+
+- Frontend is running.
+- Backend is running.
+- SQL Server is accessible.
+- Database connection works.
+- Required API dependencies are available.
+- The browser can access the application.
+- No critical startup errors exist.
+
+Record the actual local URLs and environment configuration in the Test Plan.
+
+---
+
+# 9. Phase 7 — API Testing with Burp Suite
+
+Use Burp Suite to inspect and test API behavior when appropriate.
+
+The target is the local application, not an external production service.
+
+## 9.1 Burp Configuration
+
+- Configure the browser to use Burp Proxy.
+- Verify that browser requests appear in HTTP history.
+- Identify API requests made by the frontend.
+- Organize requests by feature or endpoint.
+- Save useful requests and responses.
+
+## 9.2 API Test Coverage
+
+For each relevant API endpoint, test:
+
+- Correct HTTP method.
+- Valid request.
+- Missing required fields.
+- Invalid field values.
+- Incorrect data types.
+- Boundary values.
+- Invalid identifiers.
+- Non-existent resources.
+- Duplicate submissions.
+- Invalid state transitions.
+- Appropriate HTTP status codes.
+- Response structure.
+- Error messages.
+- Data persistence.
+- Access control, if applicable.
+
+Do not assume every endpoint must support every test scenario. Apply tests according to its actual contract.
+
+## 9.3 Request and Response Evidence
+
+For important API test cases, save:
+
+- HTTP request.
+- HTTP response.
+- Status code.
+- Relevant headers.
+- Response body.
+- Test Case ID.
+
+Use descriptive filenames, for example:
+
+```text
+Evidence/
+├── API_Requests/
+│   ├── TC_GR3_01_Create_Valid_Request.txt
+│   └── TC_GR3_02_Create_Invalid_Request.txt
+│
+└── API_Responses/
+    ├── TC_GR3_01_Create_Valid_Response.txt
+    └── TC_GR3_02_Create_Invalid_Response.txt
+```
+
+Do not store sensitive credentials, session cookies, or real user secrets in shared evidence files. Redact them while preserving the information needed to understand the test.
+
+Use Burp Repeater for controlled request modifications.
+
+Do not perform destructive operations against unrelated services or production systems.
+
+---
+
+# 10. Phase 8 — Execute All Test Cases
+
+After the documentation and local environment are ready, execute the test cases.
+
+**Do not merely generate test cases. Actual execution is mandatory.**
+
+## 10.1 Execution Rules
+
+For every Test Case:
+
+1. Identify its Test Case ID.
+2. Review its preconditions.
+3. Prepare the required test data.
+4. Execute the defined steps.
+5. Observe the actual application behavior.
+6. Compare actual behavior with expected behavior.
+7. Record the actual result.
+8. Assign a status.
+9. Capture relevant evidence.
+10. Update the execution log.
+
+## 10.2 Test Status
+
+Use the following statuses consistently:
+
+<status_definitions>
+- **PASS:** Actual result matches the expected result.
+- **FAIL:** Actual result differs from the expected result.
+- **BLOCKED:** Cannot execute because of an environment issue, missing dependency, or unresolved prerequisite.
+- **NOT RUN:** Has not been executed yet.
+- **NEEDS CLARIFICATION:** Expected behavior is unclear and requires confirmation.
+</status_definitions>
+
+Do not mark a test case PASS based solely on:
+- Code inspection.
+- A successful page load.
+- An HTTP status code without checking the response.
+- An assumed database result.
+- A mock response.
+
+Only actual observed results count.
+
+## 10.3 Actual Results
+
+For every executed test case, update the `Kết quả thực tế` column.
+
+The actual result must describe what happened, not merely repeat the expected result.
+
+Example:
+
+```text
+Expected:
+The system should reject an invalid email address and display a validation message.
+
+Actual:
+The form accepted the invalid email address and submitted the request successfully.
+
+Status:
+FAIL
+```
+
+## 10.4 Evidence Collection
+
+Capture screenshots for UI test cases where visual evidence is useful.
+
+For API test cases, preserve request/response evidence.
+
+Evidence must:
+- Clearly identify the related Test Case ID.
+- Show the relevant result.
+- Be saved in the appropriate folder.
+- Be referenced in the execution report.
+
+Use filenames such as:
+
+```text
+TC_GR1_01_PASS.png
+TC_GR1_02_FAIL.png
+TC_GR3_01_Request.txt
+TC_GR3_01_Response.txt
+```
+
+Do not create fake screenshots or fabricate test results.
+
+If screenshot capture is unavailable, record the limitation and preserve alternative evidence.
+
+## 10.5 Defect Reporting
+
+For each failed test case, document:
+
+- Defect ID.
+- Related Test Case ID.
+- Feature/module.
+- Summary.
+- Preconditions.
+- Steps to reproduce.
+- Expected result.
+- Actual result.
+- Severity.
+- Priority, if appropriate.
+- Evidence.
+- Environment information.
+
+Use unique defect identifiers such as:
+
+```text
+BUG_001
+BUG_002
+BUG_003
+```
+
+Do not modify application source code to hide defects or make test cases pass.
+
+You may make changes to test configuration or test data when necessary, but application fixes must remain separate from the testing activity.
+
+---
+
+# 11. Phase 9 — Test Execution Report
+
+Create:
+
+`Test/Blackbox Testing/Test Execution/Test_Execution_Report.md`
+
+Include:
+
+## 11.1 Execution Summary
+
+| Metric | Count |
+|---|---:|
+| Total Test Cases | |
+| Passed | |
+| Failed | |
+| Blocked | |
+| Not Run | |
+| Needs Clarification | |
+
+## 11.2 Results by Test Group
+
+| Test Group ID | Feature | Total | Pass | Fail | Blocked | Not Run |
+|---|---|---:|---:|---:|---:|---:|
+
+## 11.3 Failed Test Cases
+
+List every failed Test Case ID and summarize the defect.
+
+## 11.4 Blocked Test Cases
+
+Explain why each blocked test could not be executed.
+
+## 11.5 Evidence References
+
+Reference the corresponding screenshots, API requests, API responses, and logs.
+
+## 11.6 Execution Environment
+
+Record:
+- Tested commit hash.
+- Branch.
+- Frontend URL.
+- Backend URL.
+- Database environment.
+- Browser.
+- Burp Suite version, if available.
+- Execution date.
+
+---
+
+# 12. Phase 10 — Final Testing Report
+
+Create:
+
+`Test/Blackbox Testing/Final Report/Blackbox_Test_Report.md`
+
+The final report must include:
+
+1. Introduction.
+2. Testing objectives.
+3. Scope.
+4. Selected testing techniques.
+5. Test environment.
+6. Test Group overview.
+7. Test execution summary.
+8. Overall Pass/Fail statistics.
+9. Detailed failed test cases.
+10. Identified defects.
+11. Blocked test cases.
+12. Evidence references.
+13. Testing limitations.
+14. Recommendations.
+
+Use actual execution results only.
+
+Do not claim the application is fully tested if some important test cases remain blocked or unexecuted.
+
+---
+
+# 13. Important Rules — Avoid Over-Engineering and False Results
+
+These rules are mandatory.
+
+### Scope control
+
+- Focus on Black-box Testing.
+- Do not perform a full source-code audit.
+- Do not turn this task into a penetration testing project.
+- Do not redesign or refactor the application.
+- Do not modify application business logic.
+- Do not introduce unnecessary test frameworks.
+- Reuse existing tools and configurations.
+
+### Test quality
+
+- Do not create repetitive test cases.
+- Do not generate test cases without linking them to actual requirements or observable behavior.
+- Do not invent business rules.
+- Do not assume all endpoints behave identically.
+- Use the appropriate testing technique for each feature.
+- Keep Test Group boundaries clear.
+
+### Execution integrity
+
+- Never fabricate actual results.
+- Never mark unexecuted tests as PASS.
+- Never use expected results as actual results.
+- Never claim an API works without sending an actual request.
+- Never claim data was saved without verifying the result.
+- Never silently skip failed or blocked test cases.
+
+### Environment safety
+
+- Never reset or delete an existing database without approval.
+- Never run tests against production.
+- Never expose credentials in test documents.
+- Avoid destructive test data operations unless they are necessary and safe.
+- Use dedicated test data and a local testing environment.
+
+### Efficiency
+
+- Avoid unnecessary rabbit holes.
+- Do not spend excessive time on unrelated infrastructure.
+- Do not install tools that are already available.
+- If a setup issue blocks testing, document it and continue with independent test groups.
+- Prioritize critical functional workflows first.
+
+---
+
+# 14. Final Instructions
+
+Follow the phases in order:
+
+1. Inspect Git status and pull the latest safe version.
+2. Read all relevant project documentation.
+3. Analyze application functionality and requirements.
+4. Ask me about critical ambiguities before proceeding with affected tests.
+5. Select suitable Black-box Testing techniques.
+6. Create `Test/Blackbox Testing/Instructions/CLAUDE_INSTRUCTIONS.md`.
+7. Create the detailed Test Plan.
+8. Create the detailed Test Cases with correct Test Group and Test Case IDs.
+9. Prepare the frontend, backend, and SQL Server local environment.
+10. Configure Burp Suite for local API testing where appropriate.
+11. Execute the test cases.
+12. Save actual results, screenshots, API requests/responses, and logs.
+13. Create the Test Execution Report.
+14. Create the Final Testing Report.
+
+**The most important deliverables are the detailed Test Plan, detailed Test Cases, actual execution results, and corresponding evidence.**
+
+Do not stop after creating documentation. Complete the testing process as far as the available environment and permissions allow.
+
+If something is unclear, ask me before making assumptions. If something cannot be completed, document the exact blocker rather than pretending it has been completed.

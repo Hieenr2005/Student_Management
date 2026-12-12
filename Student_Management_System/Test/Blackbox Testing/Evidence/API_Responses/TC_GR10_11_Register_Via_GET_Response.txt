@@ -1,0 +1,177 @@
+# Test Case: TC_GR10_11
+# Thời điểm: 2026-12-12 02:35:11
+# Gửi qua Burp Proxy 127.0.0.1:8080 tới http://localhost:39357
+# Cookie, anti-forgery token và mật khẩu thật đã che bằng [REDACTED].
+
+
+==================== Bước 1 (sv2210006) ====================
+HTTP/1.1 200 OK
+Cache-Control: private
+Content-Type: text/html; charset=utf-8
+Vary: Accept-Encoding
+Server: Microsoft-IIS/10.0
+X-AspNetMvc-Version: 5.2
+X-Frame-Options: SAMEORIGIN
+X-AspNet-Version: 4.0.30319
+Set-Cookie: __RequestVerificationToken=[REDACTED]; path=/; HttpOnly
+X-SourceFiles: =?UTF-8?B?RDpcSVRfUHJvamVjdFxTb2Z0d2FyZV9UZXN0aW5nXFN0dWRlbnRfTWFuYWdlbWVudF9TeXN0ZW1cU3R1ZGVudF9NYW5hZ2VtZW50X1N5c3RlbVxBY2NvdW50XExvZ2lu?=
+X-Powered-By: ASP.NET
+Date: Fri, 11 Dec 2026 19:35:09 GMT
+Content-Length: 2822
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - Quản lý Sinh viên</title>
+    <link href="/Content/bootstrap.css" rel="stylesheet"/>
+<link href="/Content/site.css" rel="stylesheet"/>
+
+    <script src="/Scripts/modernizr-2.8.3.js"></script>
+
+</head>
+<body>
+    <nav class="navbar navbar-expand-md navbar-dark bg-primary">
+        <div class="container">
+            <span class="navbar-brand">Quản lý Sinh viên</span>
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#mainMenu"
+                    aria-controls="mainMenu" aria-expanded="false" aria-label="Mở menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainMenu">
+                
+            </div>
+        </div>
+    </nav>
+    <div class="container body-content">
+        
+        
+
+
+<div class="login-box card shadow-sm">
+    <div class="card-body p-4">
+        <h2 class="h4 mb-4 text-center">Đăng nhập</h2>
+<form action="/Account/Login" method="post"><input name="__RequestVerificationToken" type="hidden" value="[REDACTED]" /><input id="ReturnUrl" name="ReturnUrl" type="hidden" value="" />            <div class="mb-3">
+                <label class="form-label" for="Username">T&#234;n đăng nhập</label>
+                <input autofocus="autofocus" class="form-control" data-val="true" data-val-length="Tên đăng nhập tối đa 50 ký tự." data-val-length-max="50" data-val-required="Vui lòng nhập tên đăng nhập." id="Username" name="Username" type="text" value="" />
+                <span class="field-validation-valid text-danger" data-valmsg-for="Username" data-valmsg-replace="true"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="Password">Mật khẩu</label>
+                <input class="form-control" data-val="true" data-val-required="Vui lòng nhập mật khẩu." id="Password" name="Password" type="password" />
+                <span class="field-validation-valid text-danger" data-valmsg-for="Password" data-valmsg-replace="true"></span>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Đăng nhập</button>
+</form>    </div>
+</div>
+
+
+    </div>
+
+    <script src="/Scripts/jquery-3.7.0.js"></script>
+
+    <script src="/Scripts/bootstrap.js"></script>
+
+    
+    <script src="/Scripts/jquery.validate.js"></script>
+<script src="/Scripts/jquery.validate.unobtrusive.js"></script>
+
+
+</body>
+</html>
+
+
+==================== Bước 2 (sv2210006) ====================
+HTTP/1.1 302 Found
+Cache-Control: private
+Pragma: no-cache
+Content-Type: text/html; charset=utf-8
+Expires: -1
+Location: /DangKy
+Server: Microsoft-IIS/10.0
+X-AspNetMvc-Version: 5.2
+X-AspNet-Version: 4.0.30319
+Set-Cookie: QLSV.Auth=[REDACTED]; path=/; HttpOnly
+X-SourceFiles: =?UTF-8?B?RDpcSVRfUHJvamVjdFxTb2Z0d2FyZV9UZXN0aW5nXFN0dWRlbnRfTWFuYWdlbWVudF9TeXN0ZW1cU3R1ZGVudF9NYW5hZ2VtZW50X1N5c3RlbVxBY2NvdW50XExvZ2lu?=
+X-Powered-By: ASP.NET
+Date: Fri, 11 Dec 2026 19:35:09 GMT
+Content-Length: 124
+
+<html><head><title>Object moved</title></head><body>
+<h2>Object moved to <a href="/DangKy">here</a>.</h2>
+</body></html>
+
+
+==================== Bước 3 (sv2210006) ====================
+HTTP/1.1 404 Not Found
+Cache-Control: private
+Content-Type: text/html; charset=utf-8
+Server: Microsoft-IIS/10.0
+X-AspNet-Version: 4.0.30319
+X-SourceFiles: =?UTF-8?B?RDpcSVRfUHJvamVjdFxTb2Z0d2FyZV9UZXN0aW5nXFN0dWRlbnRfTWFuYWdlbWVudF9TeXN0ZW1cU3R1ZGVudF9NYW5hZ2VtZW50X1N5c3RlbVxEYW5nS3lcUmVnaXN0ZXI=?=
+X-Powered-By: ASP.NET
+Date: Fri, 11 Dec 2026 19:35:09 GMT
+Content-Length: 3403
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>The resource cannot be found.</title>
+        <meta name="viewport" content="width=device-width" />
+        <style>
+         body {font-family:"Verdana";font-weight:normal;font-size: .7em;color:black;} 
+         p {font-family:"Verdana";font-weight:normal;color:black;margin-top: -5px}
+         b {font-family:"Verdana";font-weight:bold;color:black;margin-top: -5px}
+         H1 { font-family:"Verdana";font-weight:normal;font-size:18pt;color:red }
+         H2 { font-family:"Verdana";font-weight:normal;font-size:14pt;color:maroon }
+         pre {font-family:"Consolas","Lucida Console",Monospace;font-size:11pt;margin:0;padding:0.5em;line-height:14pt}
+         .marker {font-weight: bold; color: black;text-decoration: none;}
+         .version {color: gray;}
+         .error {margin-bottom: 10px;}
+         .expandable { text-decoration:underline; font-weight:bold; color:navy; cursor:pointer; }
+         @media screen and (max-width: 639px) {
+          pre { width: 440px; overflow: auto; white-space: pre-wrap; word-wrap: break-word; }
+         }
+         @media screen and (max-width: 479px) {
+          pre { width: 280px; }
+         }
+        </style>
+    </head>
+
+    <body bgcolor="white">
+
+            <span><H1>Server Error in '/' Application.<hr width=100% size=1 color=silver></H1>
+
+            <h2> <i>The resource cannot be found.</i> </h2></span>
+
+            <font face="Arial, Helvetica, Geneva, SunSans-Regular, sans-serif ">
+
+            <b> Description: </b>HTTP 404. The resource you are looking for (or one of its dependencies) could have been removed, had its name changed, or is temporarily unavailable. &nbsp;Please review the following URL and make sure that it is spelled correctly.
+            <br><br>
+
+            <b> Requested URL: </b>/DangKy/Register<br><br>
+
+            <hr width=100% size=1 color=silver>
+
+            <b>Version Information:</b>&nbsp;Microsoft .NET Framework Version:4.0.30319; ASP.NET Version:4.8.10011.0
+
+            </font>
+
+    </body>
+</html>
+<!-- 
+[HttpException]: A public action method &#39;Register&#39; was not found on controller &#39;Student_Management_System.Controllers.DangKyController&#39;.
+   at System.Web.Mvc.Controller.HandleUnknownAction(String actionName)
+   at System.Web.Mvc.Controller.<>c.<BeginExecuteCore>b__152_1(IAsyncResult asyncResult, ExecuteCoreState innerState)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncVoid`1.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Controller.EndExecuteCore(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncVoid`1.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Controller.EndExecute(IAsyncResult asyncResult)
+   at System.Web.Mvc.MvcHandler.<>c.<BeginProcessRequest>b__20_1(IAsyncResult asyncResult, ProcessRequestState innerState)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncVoid`1.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.MvcHandler.EndProcessRequest(IAsyncResult asyncResult)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStepImpl(IExecutionStep step)
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+-->

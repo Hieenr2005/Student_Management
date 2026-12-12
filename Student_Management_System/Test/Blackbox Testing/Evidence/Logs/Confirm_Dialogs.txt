@@ -1,0 +1,17 @@
+# Nội dung hộp xác nhận (window.confirm) do Playwright ghi nhận – hộp thoại gốc của trình duyệt không xuất hiện trong ảnh chụp màn hình.
+# Ngày 12/12/2026, trình duyệt Chromium (Playwright MCP), http://localhost:39357/AdminSinhVien
+
+TC_GR7_01 / TC_GR7_03 – bấm "Xóa" dòng 9900002:
+  "Xóa sinh viên 9900002 – Trần Tối Thiểu? Tài khoản và các lớp đã đăng ký của sinh viên cũng bị xóa."
+  → Hộp thoại được chấp nhận (OK) khi công cụ chụp màn hình xử lý hộp thoại đang chờ; trang chuyển về /AdminSinhVien với "Đã xóa sinh viên 9900002."
+
+TC_GR7_02 – bấm "Xóa" dòng 9900004, chọn Cancel (browser_handle_dialog accept=false):
+  "Xóa sinh viên 9900004 – Nguyễn Biên Nguyễn Biên Nguyễn Biên Nguyễn Biên Nguyễn Biên Nguyễn Biên Nguyễn Biên Nguyễn Biên NguX? Tài khoản và các lớp đã đăng ký của sinh viên cũng bị xóa."
+  → Trang ở lại /AdminSinhVien?keyword=9900004, không có request POST; 9900004 vẫn còn trong CSDL.
+
+Kiểm chứng CSDL sau TC_GR7_03: SinhVien 9900002 = 0 dòng, TaiKhoan '9900002' = 0 dòng, DangKyHocPhan của 9900002 = 0 dòng; sĩ số lớp 105: 3 (sau khi 9900002 đăng ký) → 2.
+
+TC_GR11_03 – 2210001 bấm "Hủy đăng ký" lớp 102 tại /DangKy/DaDangKy, chọn Cancel:
+  "Hủy đăng ký lớp Cơ sở dữ liệu?"  → ở lại trang, vẫn còn lớp 101 và 102, không có thông báo.
+TC_GR11_04 – bấm lại, chọn OK:
+  "Hủy đăng ký lớp Cơ sở dữ liệu?"  → "Đã hủy đăng ký lớp Cơ sở dữ liệu."; CSDL (2210001,102): 1 → 0; sĩ số lớp 102: 1 → 0.

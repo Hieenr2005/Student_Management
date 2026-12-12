@@ -1,0 +1,68 @@
+# Test Case: TC_GR5_25
+# Thời điểm: 2026-12-12 02:23:55
+# Gửi qua Burp Proxy 127.0.0.1:8080 tới http://localhost:39357
+# Cookie, anti-forgery token và mật khẩu thật đã che bằng [REDACTED].
+
+
+==================== Bước 1 (admin) ====================
+GET /Account/Login HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (admin)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+
+
+
+==================== Bước 2 (admin) ====================
+POST /Account/Login HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (admin)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+Cookie: __RequestVerificationToken=[REDACTED]
+Content-Length: 168
+Content-Type: application/x-www-form-urlencoded
+
+__RequestVerificationToken=[REDACTED]&Username=admin&Password=[REDACTED]
+
+# Body đã giải mã URL để dễ đọc:
+# __RequestVerificationToken=[REDACTED]&Username=admin&Password=[REDACTED]
+
+==================== Bước 3 (admin) ====================
+GET /AdminSinhVien/Create HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (admin)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+Cookie: __RequestVerificationToken=[REDACTED]; QLSV.Auth=[REDACTED]
+
+
+
+==================== Bước 4 (admin) ====================
+POST /AdminSinhVien/Create HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (admin)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+Cookie: __RequestVerificationToken=[REDACTED]; QLSV.Auth=[REDACTED]
+Content-Length: 306
+Content-Type: application/x-www-form-urlencoded
+
+__RequestVerificationToken=[REDACTED]&StudentId=9900025&TenSV=%3Cb%3EX%3C%2Fb%3E%3Cscript%3Ealert%281%29%3C%2Fscript%3E&Khoa=&Gender=&SoDT=&Email=&MatKhau=Test%40123
+
+# Body đã giải mã URL để dễ đọc:
+# __RequestVerificationToken=[REDACTED]&StudentId=9900025&TenSV=<b>X</b><script>alert(1)</script>&Khoa=&Gender=&SoDT=&Email=&MatKhau=Test@123
+
+==================== Bước 5 (admin) ====================
+GET /AdminSinhVien?keyword=9900025 HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (admin)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+Cookie: __RequestVerificationToken=[REDACTED]; QLSV.Auth=[REDACTED]
+

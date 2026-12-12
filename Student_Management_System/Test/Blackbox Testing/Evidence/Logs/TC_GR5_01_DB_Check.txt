@@ -1,0 +1,3 @@
+# TC_GR5_01 – kiểm chứng CSDL sau khi thêm 9900001 qua giao diện
+SinhVien: [['9900001', 'Nguyễn Kiểm Thử', 'CNTT', 'Nam', '0987654321', 'kt9900001@test.local']]
+TaiKhoan (Username, VaiTro, StudentId, MatKhau dạng chữ?, 6 ký tự đầu MatKhau): [['9900001', 'SinhVien', '9900001', 'hashed', '10000.']]

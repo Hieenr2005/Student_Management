@@ -1,0 +1,24 @@
+# Test Case: TC_GR3_02
+# Thời điểm: 2026-12-12 02:18:46
+# Gửi qua Burp Proxy 127.0.0.1:8080 tới http://localhost:39357
+# Cookie, anti-forgery token và mật khẩu thật đã che bằng [REDACTED].
+
+
+==================== Bước 1 (anon) ====================
+GET /AdminLopHocPhan HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (anon)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+
+
+
+==================== Bước 2 (anon) ====================
+GET /AdminLopSinhVien/Index/101 HTTP/1.1
+Host: localhost:39357
+User-Agent: QLSV-BlackBox-Test/1.0 (anon)
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+
